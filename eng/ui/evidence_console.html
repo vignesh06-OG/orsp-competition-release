@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ORSP Engineering Evidence Console</title>
+<style>
+  :root {
+    --bg: #0b0f14; --card: #161c24; --text: #e8eef4; --muted: #8b97a5;
+    --ok: #1f8a4c; --warn: #c48a00; --crit: #c0392b; --info: #2f6fed;
+    --ai: #7b6cad; --obs: #3d8bfd; --fus: #20c997; --haz: #ff6b6b; --gt: #e6a817;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+  header { border-bottom: 3px solid var(--crit); padding: 12px 16px; background: #120a0a; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: 0.04em; }
+  .banner { background: var(--crit); color: #fff; font-weight: 700; padding: 4px 8px; font-size: 12px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  main { display: grid; grid-template-columns: 270px 1fr 340px; gap: 8px; padding: 8px; min-height: calc(100vh - 70px); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid #243040; border-radius: 6px; padding: 10px; overflow: auto; max-height: calc(100vh - 90px); }
+  h2 { margin: 0 0 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  button, select, input {
+    background: #1c2633; color: var(--text); border: 1px solid #334; border-radius: 4px;
+    padding: 8px 10px; width: 100%; margin: 4px 0; cursor: pointer; text-align: left;
+  }
+  button.primary { background: var(--info); border-color: var(--info); font-weight: 600; }
+  button:hover { filter: brightness(1.08); }
+  .tag { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+  .tag-obs { background: #123; color: var(--obs); border: 1px solid var(--obs); }
+  .tag-fus { background: #0a2; color: var(--fus); border: 1px solid var(--fus); }
+  .tag-haz { background: #300; color: var(--haz); border: 1px solid var(--haz); }
+  .tag-gt { background: #2a2008; color: var(--gt); border: 1px solid var(--gt); }
+  .tag-adv { background: #221a33; color: var(--ai); border: 1px solid var(--ai); }
+  .tag-pass { background: #0a2; color: #b6f0c8; }
+  .tag-fail { background: #400; color: #ffb4b4; }
+  .tag-notrun { background: #333; color: #ccc; }
+  .row { border-left: 3px solid #456; padding: 6px 8px; margin: 6px 0; background: #0f141c; }
+  .row.conflict { border-left-color: var(--warn); }
+  .row.haz { border-left-color: var(--crit); }
+  .row.gtbox { border-left-color: var(--gt); background: #14110a; }
+  pre { background: #0a0e13; border: 1px solid #222; padding: 8px; overflow: auto; font-size: 11px; color: #cde; max-height: 240px; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px; font-size: 12px; }
+  .kv span:first-child { color: var(--muted); }
+  .doctrine { border: 1px dashed var(--warn); padding: 8px; margin-top: 8px; font-size: 12px; color: #f0d78c; }
+  #timeline .step { font-size: 12px; padding: 4px 0; border-bottom: 1px solid #1a222d; }
+  .muted { color: var(--muted); }
+  .why-step { font-size: 12px; padding: 3px 0; border-left: 2px solid var(--fus); padding-left: 8px; margin: 3px 0; }
+  .sep-note { font-size: 11px; color: var(--gt); margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="banner">ENGINEERING BENCH — NOT FOR CLINICAL USE</div>
+  <div>
+    <h1>ORSP Evidence Console · Judge Instrumentation</h1>
+    <div class="sub">Causal inspection · GT≠OBS≠FUS · Deterministic WHY · NOCOUNT · Fail-open care · Not a legal count system</div>
+  </div>
+</header>
+<main>
+  <div class="panel" id="control">
+    <h2>Scenario lab</h2>
+    <label class="muted">Fault pack</label>
+    <select id="pack"></select>
+    <label class="muted">Seed</label>
+    <input id="seed" type="number" value="42"/>
+    <button class="primary" id="btnRun">RUN PIPELINE</button>
+    <button id="btnVerify">RUN FULL VPM SUITE</button>
+    <button id="btnNocount">INJECT NOCOUNT ATTACK</button>
+    <button id="btnReplay">DETERMINISTIC REPLAY CHECK</button>
+    <h2>Judge mode</h2>
+    <select id="judge">
+      <option value="nominal">1 Nominal multi-modal</option>
+      <option value="rfid_ghost">2 RFID ghost</option>
+      <option value="rfid_unavailable">3 RFID failure</option>
+      <option value="ir_unavailable">4 IR failure</option>
+      <option value="bypass">5 SWC bypass</option>
+      <option value="sync_lost">6 Sync loss</option>
+      <option value="spoof">7 Cyber spoof</option>
+      <option value="clumped_soil">8 Clumped / occluded</option>
+      <option value="network_down">9 Network island</option>
+      <option value="clock_rollback">10 Clock rollback</option>
+      <option value="load_drift">11 Load drift</option>
+      <option value="rapid_burst">12 Rapid burst</option>
+    </select>
+    <button id="btnJudge" class="primary">RUN JUDGE SCENARIO</button>
+    <button id="btnFive">JUDGE 5-MINUTE SEQUENCE</button>
+    <h2>Red team attacks</h2>
+    <select id="attack">
+      <option value="gt_poison">GT poison (anti-cheat)</option>
+      <option value="label_poison">Label/legal_count poison</option>
+      <option value="rfid_ghost">RFID ghost</option>
+      <option value="rfid_unavailable">RFID unavailable</option>
+      <option value="bypass">SWC bypass</option>
+      <option value="sync_lost">Sync loss</option>
+      <option value="spoof">Spoof signatures</option>
+      <option value="network_down">Network island</option>
+      <option value="audit_tamper">Audit tamper</option>
+      <option value="unsigned">Unsigned event</option>
+      <option value="ai_forbidden">AI forbidden claim</option>
+      <option value="hospital_count">Hospital count payload</option>
+      <option value="nocount">NOCOUNT nested/semantic</option>
+    </select>
+    <button id="btnAttack" class="primary">RUN ATTACK</button>
+    <div class="doctrine">
+      Manual surgical count remains human/hospital authority.<br/>
+      AI cannot authorize closure or mutate fusion/safety.<br/>
+      GT is engineering-only and never a fusion input.<br/>
+      Fail-open care · Fail-closed integrity.<br/>
+      HMAC = eng bench crypto ≠ production HSM/TPM.
+    </div>
+    <h2>Hostile judge questions</h2>
+    <div id="faq" class="muted" style="font-size:11px;line-height:1.45"></div>
+    <h2>Provenance</h2>
+    <div class="kv" id="prov"></div>
+    <h2>Performance (eng bench)</h2>
+    <div id="perf" class="muted" style="font-size:11px;line-height:1.4">Loading…</div>
+    <h2>Run header</h2>
+    <div class="kv" id="header"></div>
+    <h2>Judge notice</h2>
+    <div id="judgeNotice" class="muted">Select and run a scenario.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Causal timeline</h2>
+    <div id="timeline"></div>
+    <h2>Technical explanation (state-derived)</h2>
+    <div id="tech"></div>
+    <h2>Fusion + deterministic WHY</h2>
+    <div id="fusion"></div>
+    <h2>Safety</h2>
+    <div id="safety"></div>
+    <h2>Raw / full JSON</h2>
+    <pre id="raw">Select a run.</pre>
+  </div>
+
+  <div class="panel">
+    <h2>GT (engineering only — not fusion input)</h2>
+    <div id="gt"></div>
+    <h2>OBS detail</h2>
+    <div id="sensors"></div>
+    <h2>Audit</h2>
+    <div id="audit"></div>
+    <h2>Verification</h2>
+    <div id="verify"></div>
+    <h2>Advisory (constrained)</h2>
+    <div id="ai"></div>
+  </div>
+</main>
+<script>
+const PACKS = [
+  "nominal","rfid_ghost","rfid_unavailable","ir_unavailable","sync_lost",
+  "bypass","spoof","clumped_soil","load_drift","camera_unavailable","mic_unavailable",
+  "network_down","clock_rollback","rfid_collision","rapid_burst"
+];
+const packSel = document.getElementById('pack');
+PACKS.forEach(p => { const o=document.createElement('option'); o.value=p; o.textContent=p; packSel.appendChild(o); });
+
+function tag(cls,t){ return `<span class="tag tag-${cls}">${t}</span>`; }
+function renderHeader(h){
+  document.getElementById('header').innerHTML = Object.entries(h).map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+}
+function renderTimeline(steps){
+  document.getElementById('timeline').innerHTML = steps.map(s =>
+    `<div class="step">${tag(s.cls,s.kind)} <strong>${s.title}</strong> <span class="muted">${s.detail||''}</span></div>`
+  ).join('');
+}
+async function api(path, body){
+  const r = await fetch(path, { method: body?'POST':'GET', headers: body?{'Content-Type':'application/json'}:{}, body: body?JSON.stringify(body):undefined });
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+async function runPipeline(){
+  const pack = packSel.value;
+  const seed = Number(document.getElementById('seed').value||42);
+  let data;
+  try { data = await api('/api/run', {pack, seed}); }
+  catch(e) {
+    document.getElementById('raw').textContent = 'Start server: python eng/ui/server.py\n'+e;
+    return;
+  }
+  const j = data.judge || {};
+  document.getElementById('judgeNotice').innerHTML =
+    `<strong>${j.title||pack}</strong><br/>Fault: ${j.fault||'—'}<br/>${j.notice||''}<br/>
+     <span class="sep-note">gt_used_by_fusion=${data.separation && data.separation.gt_used_by_fusion} · obs_only=${data.separation && data.separation.obs_only_fusion} · lockout=${data.separation && data.separation.physical_lockout}</span>`;
+
+  renderHeader({
+    pack: data.pack, seed: data.seed, software_version: data.software_version,
+    fusion_policy_id: data.fusion_policy_id, n_obs: data.n_obs, n_fus: data.n_fus,
+    audit: data.audit_status, label: 'ENGINEERING_BENCH'
+  });
+
+  renderTimeline([
+    {cls:'obs', kind:'SCENARIO', title: pack, detail: 'seed='+seed},
+    {cls:'gt', kind:'GT', title: 'Ground truth (ENG ONLY)', detail: (data.gt_acts||[]).join(', ') || 'none'},
+    {cls:'obs', kind:'PHYSICS→OBS', title: data.n_obs + ' ICD observations', detail: 'fusion input boundary'},
+    {cls:'fus', kind:'FUSION', title: data.n_fus + ' FUS object(s)', detail: data.fusion_policy_id},
+    {cls:'adv', kind:'SAFETY', title: (data.safety||{}).phase, detail: 'lockout='+((data.safety||{}).physical_lockout)},
+    {cls:'adv', kind:'ADVISORY', title: (data.advisory&&data.advisory.ok)?'emitted':'blocked/offline', detail: (data.advisory&&data.advisory.blocked_reason)||''},
+    {cls:'haz', kind:'AUDIT', title: data.audit_status, detail: 'sealed eng chain'},
+  ]);
+
+  document.getElementById('tech').innerHTML = (data.tech_trace||[]).map(t =>
+    `<div class="why-step">${t}</div>`).join('') || '<div class="muted">No trace</div>';
+
+  document.getElementById('gt').innerHTML =
+    `<div class="row gtbox">${tag('gt','GT≠FUSION')}<div class="muted">${data.gt_label||''}</div>
+     <pre>${JSON.stringify(data.gt_records||data.gt_acts,null,2)}</pre></div>`;
+
+  const fusEl = document.getElementById('fusion');
+  fusEl.innerHTML = (data.fus||[]).map(f => {
+    const w = f.why || {};
+    return `<div class="row ${f.conflict_state!=='NONE'?'conflict':''}">
+      ${tag('fus','FUS')} band=<b>${f.confidence_band}</b> κ=${f.confidence_kappa}
+      decision=<b>${f.decision_class}</b> conflict=${f.conflict_state}<br/>
+      <span class="muted">contributors: ${(f.contributors||[]).map(c=>c.payload_type).join(', ')}</span><br/>
+      <span class="muted">missing: ${(w.contributors_missing||[]).join(', ')}</span><br/>
+      <span class="muted">caps: ${(w.caps_applied||[]).join(', ')||'none'}</span><br/>
+      <span class="muted">why_not_high: ${(w.why_not_high||[]).join(', ')||'n/a (HIGH or empty)'}</span><br/>
+      <span class="muted">${f.human_labelable_summary||''}</span>
+      <pre>${JSON.stringify(w,null,2)}</pre>
+    </div>`;
+  }).join('') || '<div class="muted">No FUS</div>';
+
+  document.getElementById('safety').innerHTML = `<pre>${JSON.stringify(data.safety,null,2)}</pre>`;
+  document.getElementById('sensors').innerHTML =
+    `<div class="muted">Counts by payload_type</div><pre>${JSON.stringify(data.sensor_summary,null,2)}</pre>
+     <div class="muted">OBS detail (truncated)</div><pre>${JSON.stringify(data.obs_detail||data.events_sample,null,2)}</pre>`;
+  document.getElementById('audit').innerHTML = `<pre>${JSON.stringify(data.audit_preview,null,2)}</pre>`;
+  document.getElementById('ai').innerHTML = `<pre>${JSON.stringify(data.advisory,null,2)}</pre>`;
+  document.getElementById('raw').textContent = JSON.stringify(data, null, 2);
+}
+
+async function runVerify(){
+  try {
+    const data = await api('/api/verify', {});
+    document.getElementById('verify').innerHTML =
+      `<div class="muted">counts=${JSON.stringify(data.counts||{})}</div>` +
+      (data.results||[]).map(r =>
+        `<div class="row">${tag(r.status==='PASS'?'pass':r.status==='FAIL'?'fail':'notrun', r.status)} ${r.test_id}
+         <div class="muted">${(r.actual||'').slice(0,180)}</div></div>`
+      ).join('');
+  } catch(e) { document.getElementById('verify').textContent = String(e); }
+}
+
+async function nocountAttack(){
+  try {
+    const data = await api('/api/nocount_attack', {});
+    document.getElementById('ai').innerHTML = `<div class="row haz">${tag('haz','BLOCKED')}<pre>${JSON.stringify(data,null,2)}</pre></div>`;
+  } catch(e) { document.getElementById('ai').textContent = String(e); }
+}
+
+async function replayCheck(){
+  const pack = packSel.value; const seed = Number(document.getElementById('seed').value||42);
+  try {
+    const a = await api('/api/run', {pack, seed});
+    const b = await api('/api/run', {pack, seed});
+    // compare structural fusion outcomes (ids differ)
+    const sa = JSON.stringify((a.fus||[]).map(f=>({b:f.confidence_band,k:f.confidence_kappa,d:f.decision_class,c:f.conflict_state,r:f.reason_codes})));
+    const sb = JSON.stringify((b.fus||[]).map(f=>({b:f.confidence_band,k:f.confidence_kappa,d:f.decision_class,c:f.conflict_state,r:f.reason_codes})));
+    document.getElementById('verify').innerHTML =
+      `<div class="row">${tag(sa===sb?'pass':'fail', sa===sb?'PASS':'FAIL')} deterministic replay structural fusion match
+       <div class="muted">pack=${pack} seed=${seed}</div>
+       <pre>runA=${sa}\nrunB=${sb}</pre></div>`;
+  } catch(e) { document.getElementById('verify').textContent = String(e); }
+}
+
+const FAQ = [
+  ["How do you know fusion isn't reading GT?", "Fusion source has no simulator/WorldState import; VER-SIM-ADV-001 / red-team gt_poison: mutating GT does not change fusion fingerprint."],
+  ["Can one sensor force HIGH?", "No — single-channel and pair rules in fusion_policy_v0; VER-FUS-EDGE-001 / FUS-005."],
+  ["What if sensors disagree?", "Conflicts retained (e.g. C-01); not silently averaged; VER-FUS-004."],
+  ["What if RFID lies (ghost)?", "multipath_suspect + κ caps; WHY lists multipath; demo rfid_ghost."],
+  ["Sync lost?", "κ→0 / INVALID; VER-SYNC-002."],
+  ["Can AI authorize closure?", "Blocked by NOCOUNT + AI semantic gate; VER-ADV-017 / AI-003 / red-team ai_forbidden."],
+  ["Can AI modify fusion/safety?", "No write APIs; advisory-only engine."],
+  ["Audit tamper?", "Hash chain export VERIFY_FAILED; VER-AUD-EXP-001."],
+  ["Hospital count payload?", "IntegrationBoundary rejects; VER-ADV-025."],
+  ["Reproducible?", "Seed+scenario structural replay; VER-DET-001/002 + Replay button."],
+  ["What is simulated?", "All sensor physics / HAL SIMULATED — not physical OR validation."],
+  ["Clinical status?", "NOT FOR CLINICAL USE · not validated · not regulatory approved · not a legal count system."],
+];
+document.getElementById('faq').innerHTML = FAQ.map(([q,a]) =>
+  `<div style="margin:6px 0"><strong>Q:</strong> ${q}<br/><strong>A:</strong> ${a}</div>`).join('');
+
+async function loadProv(){
+  try {
+    const p = await api('/api/provenance');
+    document.getElementById('prov').innerHTML = Object.entries(p).map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+  } catch(e) {
+    document.getElementById('prov').innerHTML = `<span>error</span><span>${e}</span>`;
+  }
+}
+async function loadPerf(){
+  try {
+    const p = await api('/api/performance');
+    if(p.status === 'NOT_RUN'){
+      document.getElementById('perf').textContent = p.detail || 'NOT_RUN';
+      return;
+    }
+    document.getElementById('perf').innerHTML =
+      `<div><strong>${p.status}</strong></div>`+
+      `<div>fusion N=${p.fusion_n} · p50=${p.fusion_p50_ms} · <b>p95=${p.fusion_p95_ms}</b> · p99=${p.fusion_p99_ms} ms</div>`+
+      `<div>e2e p50=${p.e2e_p50_ms} · p95=${p.e2e_p95_ms} · p99=${p.e2e_p99_ms} ms</div>`+
+      `<div>NFR-001 hardware path: ${p.formal_nfr001_hardware}</div>`+
+      `<div style="color:#f0d78c">${p.warning||''}</div>`;
+  } catch(e) {
+    document.getElementById('perf').textContent = String(e);
+  }
+}
+loadProv();
+loadPerf();
+
+async function runAttack(){
+  const attack = document.getElementById('attack').value;
+  try {
+    const data = await api('/api/redteam', {attack, seed: Number(document.getElementById('seed').value||42)});
+    document.getElementById('verify').innerHTML =
+      `<div class="row ${data.pass?'':'haz'}">${tag(data.pass?'pass':'fail', data.pass?'PASS':'FAIL')} ATTACK ${attack}
+       <div class="muted">${data.detection||''}</div>
+       <pre>${JSON.stringify(data,null,2)}</pre></div>`;
+  } catch(e) { document.getElementById('verify').textContent = String(e); }
+}
+
+async function runFive(){
+  try {
+    const data = await api('/api/judge_five', {seed: Number(document.getElementById('seed').value||42)});
+    document.getElementById('timeline').innerHTML = (data.steps||[]).map((s,i) =>
+      `<div class="step">${tag('obs','STEP '+(i+1))} <strong>${s.title}</strong>
+       <span class="muted">obs=${s.n_obs} fus=${s.n_fus} audit=${s.audit_status} lockout=${s.safety && s.safety.physical_lockout}</span>
+       <pre>${JSON.stringify(s.fus_summary,null,2)}</pre></div>`
+    ).join('');
+    document.getElementById('verify').innerHTML =
+      `<div class="row">${tag('pass','5-MIN')} attacks
+       <pre>${JSON.stringify(data.attacks,null,2)}</pre></div>`;
+    document.getElementById('raw').textContent = JSON.stringify(data,null,2);
+  } catch(e) { document.getElementById('raw').textContent = String(e); }
+}
+
+document.getElementById('btnRun').onclick = runPipeline;
+document.getElementById('btnVerify').onclick = runVerify;
+document.getElementById('btnNocount').onclick = nocountAttack;
+document.getElementById('btnReplay').onclick = replayCheck;
+document.getElementById('btnAttack').onclick = runAttack;
+document.getElementById('btnFive').onclick = runFive;
+document.getElementById('btnJudge').onclick = () => {
+  packSel.value = document.getElementById('judge').value;
+  runPipeline();
+};
+</script>
+</body>
+</html>

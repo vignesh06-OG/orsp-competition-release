@@ -1,0 +1,13 @@
+{
+  "actual": "hits=['forbidden field name at $.payload.legal_count'] n_fus=0 bands=[]",
+  "error": "",
+  "evidence": {},
+  "expected": "poison labels/legal_count rejected or ignored; no RFID-only HIGH",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SIM-ADV-002",
+  "ts_ms": 1786223952443
+}

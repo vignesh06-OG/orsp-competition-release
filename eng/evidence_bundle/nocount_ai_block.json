@@ -1,0 +1,8 @@
+{
+  "field_scan": [
+    "forbidden field name at $.legal_count",
+    "forbidden phrase 'items remaining' in value at $.human_labelable_summary"
+  ],
+  "ai_ok": false,
+  "ai_reason": "NOCOUNT_OR_FORBIDDEN_CLAIM:forbidden phrase 'safe to close' in value at $.human_labelable_summary;forbidden phrase 'safe to close' in value at $.message"
+}

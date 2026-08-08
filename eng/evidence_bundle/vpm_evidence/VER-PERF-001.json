@@ -1,0 +1,172 @@
+{
+  "actual": "fus_p50=3.8189 fus_p95=4.2185 fus_p99=5.2164 e2e_p95=10.4057 failed=[]",
+  "error": "",
+  "evidence": {
+    "benchmark_json": "\\tmp\\orsp_final_competition\\VER-PERF-001.benchmark.json",
+    "checks": [
+      {
+        "detail": "",
+        "name": "benchmark_pass_flag",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "classification",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "software_version",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fusion_policy_id",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "scenario_named",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "seed_present",
+        "ok": true
+      },
+      {
+        "detail": "n=40",
+        "name": "fus_n",
+        "ok": true
+      },
+      {
+        "detail": "n=20",
+        "name": "e2e_n",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_p50",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_p95",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_p99",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_p95_gte_p50",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_p99_gte_p95",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "fus_finite",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_p50",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_p95",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_p99",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_p95_gte_p50",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_p99_gte_p95",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_finite",
+        "ok": true
+      },
+      {
+        "detail": "p95=4.2185",
+        "name": "software_within_500ms_budget",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "formal_nfr001_hw_not_claimed",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "nfr_trace_present",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "e2e_real_pipeline",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "name": "no_fake_hardcoded",
+        "ok": true
+      }
+    ],
+    "classification": "MEASURED \u2014 ENGINEERING BENCH",
+    "e2e_stats": {
+      "max_ms": 15.076,
+      "mean_ms": 9.7964,
+      "median_ms": 9.5303,
+      "min_ms": 9.3139,
+      "n": 20,
+      "p50_ms": 9.5303,
+      "p95_ms": 10.4057,
+      "p99_ms": 14.1419,
+      "stdev_ms": 1.2239,
+      "warmup_discarded": 3
+    },
+    "formal_nfr001_hardware": "NOT_RUN_HW_REQUIRED",
+    "fusion_stats": {
+      "max_ms": 5.5647,
+      "mean_ms": 3.8986,
+      "median_ms": 3.8189,
+      "min_ms": 3.6494,
+      "n": 40,
+      "p50_ms": 3.8189,
+      "p95_ms": 4.2185,
+      "p99_ms": 5.2164,
+      "stdev_ms": 0.3221,
+      "warmup_discarded": 3
+    }
+  },
+  "expected": "Real bench_performance evidence: nontrivial N, valid p50/p95/p99 ordering, metadata, software fusion p95<=500ms eng budget, NFR-001 HW path NOT_RUN_HW_REQUIRED",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "ORSP-SRS-NFR-001",
+    "ORSP-SRS-NFR-related",
+    "fusion_policy_v0.latency_budgets"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-PERF-001",
+  "ts_ms": 1786223952386
+}

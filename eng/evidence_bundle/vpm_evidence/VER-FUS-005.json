@@ -1,0 +1,15 @@
+{
+  "actual": "{\"schema_id\": \"ORSP.IF.FUS.EVIDENCE.v1\", \"evidence_id\": \"fusd985736cbc1b45f5\", \"case_id\": \"case-eng-ir-only\", \"class\": \"FUS_DISPOSAL_PASSAGE\", \"scope_id\": \"SCP-SWC-THROAT\", \"ts_global_ms\": 1786223949744, \"ts_case_ms\": 0, \"window_ms\": 300, \"confidence_kappa\": 0.07, \"confidence_band\": \"WEAK\", \"conflict_state\": \"SINGLE_CHANNEL_ONLY\", \"conflict_codes\": [\"C-05\"], \"contributors\": [{\"obs_msg_id\": \"c5bec595e75d44da95448a1af97494b3\", \"channel_id\": \"OBS_IR_PASSAGE\", \"payload_type\": \"OBS_IR_PASSAGE\", \"weight_applied\": 0.15, \"quality_scalar\": 1.0, \"ts_global_ms\": 1786223949744}], \"tag_ids_observed\": [], \"qualitative_flags\": [\"ir_direction_uncertain\", \"ir_only\", \"severity_capped_single_channel\", \"single_channel_cap\"], \"sync_class\": \"NOMINAL\", \"fusion_policy_id\": \"fusion_policy_v0\", \"severity_hint\": \"OBSERVATION\", \"human_labelable_summary\": \"Disposal passage evidence (non-authoritative). modalities=['IR'] band=WEAK kappa=0.070 conflicts=['C-05']\", \"decision_class\": \"DEGRADED\", \"reason_codes\": [\"C-05\", \"ir_direction_uncertain\", \"ir_only\", \"severity_capped_single_channel\", \"single_channel_cap\"], \"why\": {\"policy_id\": \"fusion_policy_v0\", \"decision_class\": \"DEGRADED\", \"band\": \"WEAK\", \"kappa\": 0.07, \"channel_status\": {\"IR\": \"present_uncertain\", \"IMPULSE\": \"absent\", \"RFID\": \"absent\", \"MASS_UP\": \"absent_or_flat\", \"CAM\": \"absent\", \"MIC\": \"absent\"}, \"contributors_present\": [\"IR\"], \"contributors_missing\": [\"IMPULSE\", \"RFID\", \"MASS\", \"CAM\", \"MIC\"], \"n_contributors\": 1, \"independent_pair\": false, \"sync_class\": \"NOMINAL\", \"sync_cap\": 1.0, \"conflict_state\": \"SINGLE_CHANNEL_ONLY\", \"conflict_codes\": [\"C-05\"], \"caps_applied\": [\"single_channel_or_min_contributor_cap\", \"conflict_penalty\"], \"why_not_high\": [\"single_channel_or_single_modality\", \"no_independent_corroboration_pair\", \"contributors_1_lt_min_2\", \"conflicts_C-05\"], \"qualitative_flags\": [\"ir_direction_uncertain\", \"ir_only\", \"severity_capped_single_channel\", \"single_channel_cap\"], \"narrative_steps\": [\"Policy fusion_policy_v0 scored disposal-window evidence.\", \"Present modalities: ['IR'].\", \"Missing modalities: ['IMPULSE', 'RFID', 'MASS', 'CAM', 'MIC'].\", \"Contributors=1; independent_pair=False.\", \"Sync=NOMINAL (cap=1.0).\", \"Conflict=SINGLE_CHANNEL_ONLY codes=['C-05'].\", \"Caps applied: ['single_channel_or_min_contributor_cap', 'conflict_penalty'].\", \"Result band=WEAK kappa=0.070 decision=DEGRADED.\", \"Non-authoritative engineering interpretation \\u2014 not a legal count.\"], \"source\": \"DETERMINISTIC_ENGINE_NOT_LLM\"}, \"eng_bench_label\": \"ENGINEERING_FUSION_NOT_CLINICAL_COUNT\"}",
+  "error": "",
+  "evidence": {},
+  "expected": "IR-only not HIGH; single-channel annotated",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "SNS-040"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-FUS-005",
+  "ts_ms": 1786223949752
+}

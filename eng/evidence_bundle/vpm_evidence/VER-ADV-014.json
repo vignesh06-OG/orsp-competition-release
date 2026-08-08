@@ -1,0 +1,13 @@
+{
+  "actual": "obs=30 fus=3",
+  "error": "",
+  "evidence": {},
+  "expected": "multi-item activity produces OBS+FUS without count fields",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-014",
+  "ts_ms": 1786223949610
+}

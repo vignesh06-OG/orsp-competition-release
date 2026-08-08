@@ -1,0 +1,58 @@
+{
+  "fusion_policy_id": "fusion_policy_v0",
+  "version": "0.1.0",
+  "status": "ENGINEERING_DRAFT",
+  "description": "Numeric freeze for Phase-1 fusion implementation. Not clinically validated.",
+  "doctrine": {
+    "legal_count_forbidden": true,
+    "safe_to_close_forbidden": true,
+    "tag_ids_observed_non_authoritative": true
+  },
+  "sync_kappa_caps": {
+    "HARD": 1.0,
+    "NOMINAL": 1.0,
+    "SOFT": 0.7,
+    "DEGRADED": 0.4,
+    "LOST": 0.0
+  },
+  "confidence_bands": {
+    "HIGH": [0.8, 1.0],
+    "MID": [0.5, 0.8],
+    "LOW": [0.3, 0.5],
+    "WEAK": [0.0, 0.3]
+  },
+  "windows_ms": {
+    "FUS_DISPOSAL_PASSAGE": 300,
+    "FUS_TRAY_DISTURBANCE": 250,
+    "FUS_DROP_OR_IMPACT": 100,
+    "BAG_MASS_FOLLOW_MS": 1500
+  },
+  "disposal_passage": {
+    "trigger_channels": ["OBS_IR_PASSAGE", "OBS_IMPULSE"],
+    "weights": {
+      "OBS_IR_PASSAGE_dual_ok": 0.35,
+      "OBS_IMPULSE": 0.2,
+      "OBS_RFID_TAG": 0.25,
+      "OBS_CAM_FEATURES": 0.15,
+      "OBS_MIC_EVENT": 0.1,
+      "OBS_BAG_MASS_UP": 0.15
+    },
+    "high_requires": {
+      "min_contributors": 2,
+      "forbid_rfid_only": true,
+      "forbid_ir_only": true,
+      "prefer_independent_pair": [["OBS_IR_PASSAGE", "OBS_IMPULSE"], ["OBS_IR_PASSAGE", "OBS_RFID_TAG"], ["OBS_IMPULSE", "OBS_RFID_TAG"]]
+    },
+    "single_channel_severity_max": "ADVISORY",
+    "single_channel_kappa_cap": 0.45
+  },
+  "latency_budgets_ms": {
+    "haz_to_hub_p95": 50,
+    "ir_to_fus_compute_after_window": 10,
+    "fus_emit_after_window_p95": 500
+  },
+  "qos": {
+    "P0_never_drop": true,
+    "P2_drop_log_required": true
+  }
+}

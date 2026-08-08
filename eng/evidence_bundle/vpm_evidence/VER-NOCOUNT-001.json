@@ -1,0 +1,23 @@
+{
+  "actual": "bad_hits=['forbidden field name at $.legal_count', \"forbidden phrase 'safe to close' in value at $.human_labelable_summary\"]; fus_n=1",
+  "error": "",
+  "evidence": {
+    "fus_ids": [
+      "fusa4d719ace88d4172"
+    ]
+  },
+  "expected": "forbidden fields detected on adversarial; clean FUS egress",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-003",
+    "REG-030"
+  ],
+  "risk_ids": [
+    "HS-01",
+    "HS-02"
+  ],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-NOCOUNT-001",
+  "ts_ms": 1786223949802
+}

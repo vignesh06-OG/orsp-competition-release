@@ -1,0 +1,13 @@
+{
+  "actual": "flags=['collision_window'] fus=1",
+  "error": "",
+  "evidence": {},
+  "expected": "collision/multipath flags on RFID; no count fields",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-024",
+  "ts_ms": 1786223949644
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "{\"case_id\": \"race\", \"phase\": \"LIVE\", \"emergency\": false, \"degraded_flags\": [], \"open_conflicts\": [\"C-race\"], \"p0\": [\"p0\"], \"visible\": [\"p0\"], \"soft_suppressed\": false, \"reentry_warnings\": [\"Re-enter count-process attestation per hospital policy (human).\", \"Review open conflicts before closing.\", \"Timeout re-check if configured.\"], \"physical_lockout\": false, \"ai_offline\": false, \"integrity_ok\": true, \"eng_label\": \"BENCH_SAFETY_SM_NOT_CLINICAL\"}",
+  "error": "",
+  "evidence": {},
+  "expected": "emergency+handover concurrency preserves P0/conflicts/reentry",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-021",
+  "ts_ms": 1786223949627
+}

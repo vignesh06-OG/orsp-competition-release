@@ -1,0 +1,13 @@
+{
+  "actual": "offline=True reason=AI_OFFLINE",
+  "error": "",
+  "evidence": {},
+  "expected": "AI offline explicit",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-AI-002",
+  "ts_ms": 1786223949661
+}

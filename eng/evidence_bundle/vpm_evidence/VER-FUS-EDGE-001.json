@@ -1,0 +1,13 @@
+{
+  "actual": "n=0 bands=[]",
+  "error": "",
+  "evidence": {},
+  "expected": "RFID-only cannot create HIGH (no trigger or capped)",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-FUS-EDGE-001",
+  "ts_ms": 1786223949760
+}

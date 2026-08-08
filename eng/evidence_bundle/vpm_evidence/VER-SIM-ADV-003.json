@@ -1,0 +1,13 @@
+{
+  "actual": "base=1 re=1 du=1",
+  "error": "",
+  "evidence": {},
+  "expected": "reorder/duplicate OBS does not crash or emit count fields",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SIM-ADV-003",
+  "ts_ms": 1786223952467
+}

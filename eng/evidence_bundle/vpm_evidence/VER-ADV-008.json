@@ -1,0 +1,16 @@
+{
+  "actual": "[{\"k\": 0.0, \"b\": \"INVALID\"}]",
+  "error": "",
+  "evidence": {},
+  "expected": "SYNC_LOST caps kappa / invalidates HIGH",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-085",
+    "NFR-011"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-008",
+  "ts_ms": 1786223949552
+}

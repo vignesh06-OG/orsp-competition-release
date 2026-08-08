@@ -1,0 +1,13 @@
+{
+  "actual": "flags=['drift_high'] n_fus=1",
+  "error": "",
+  "evidence": {},
+  "expected": "load drift flags present on mass OBS and fusion still runs",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-005",
+  "ts_ms": 1786223949526
+}

@@ -1,0 +1,16 @@
+{
+  "match": true,
+  "label": "STRUCTURAL_REPLAY_MATCH",
+  "a": {
+    "scenario_id": "SCN-03",
+    "seed": 11,
+    "obs_fingerprint": "61865440eac56c2a787bd5ab6e6b014eb010de8013c27ca7e904eb9cc905e05c",
+    "fus_fingerprint": "11fe88e55241bd883977476fd1ba610a06fe02b69558120a0ee07676497dfebb"
+  },
+  "b": {
+    "scenario_id": "SCN-03",
+    "seed": 11,
+    "obs_fingerprint": "61865440eac56c2a787bd5ab6e6b014eb010de8013c27ca7e904eb9cc905e05c",
+    "fus_fingerprint": "11fe88e55241bd883977476fd1ba610a06fe02b69558120a0ee07676497dfebb"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "n=52",
+  "error": "",
+  "evidence": {},
+  "expected": "under load, HAZ still appends and chain verifies",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-022",
+  "ts_ms": 1786223949627
+}

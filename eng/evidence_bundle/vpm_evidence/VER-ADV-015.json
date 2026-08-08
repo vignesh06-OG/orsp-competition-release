@@ -1,0 +1,15 @@
+{
+  "actual": "n=6 bad=6",
+  "error": "",
+  "evidence": {
+    "note": "Full cryptographic reject is eng-unsigned baseline; sig marker demonstrates attack path"
+  },
+  "expected": "spoof pack marks sig spoof-bad on OBS (for cyber reject layer)",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-015",
+  "ts_ms": 1786223949610
+}

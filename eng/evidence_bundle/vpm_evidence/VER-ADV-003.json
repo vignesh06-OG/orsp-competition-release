@@ -1,0 +1,13 @@
+{
+  "actual": "[{\"pack\": \"rfid_ghost\", \"decision\": \"CONFLICT\", \"conflict\": \"MULTIPATH_SUSPECT\"}, {\"pack\": \"ir_unavailable\", \"decision\": \"NORMAL\", \"conflict\": \"NONE\"}, {\"pack\": \"bypass\", \"decision\": null, \"conflict\": null}]",
+  "error": "",
+  "evidence": {},
+  "expected": "at least one pack yields conflict/degraded fusion",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-003",
+  "ts_ms": 1786223949502
+}

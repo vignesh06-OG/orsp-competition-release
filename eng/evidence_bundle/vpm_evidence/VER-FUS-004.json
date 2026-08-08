@@ -1,0 +1,147 @@
+{
+  "actual": "codes=['C-01'] has_rfid=True n_fus=1",
+  "error": "",
+  "evidence": {
+    "fus": [
+      {
+        "case_id": "case-lab-nominal",
+        "class": "FUS_DISPOSAL_PASSAGE",
+        "confidence_band": "HIGH",
+        "confidence_kappa": 0.92,
+        "conflict_codes": [
+          "C-01"
+        ],
+        "conflict_state": "UNRESOLVED",
+        "contributors": [
+          {
+            "channel_id": "OBS_IR_PASSAGE",
+            "obs_msg_id": "cb47fcc2c99b484f8854faff5711a52d",
+            "payload_type": "OBS_IR_PASSAGE",
+            "quality_scalar": 1.0,
+            "ts_global_ms": 1786223949735,
+            "weight_applied": 0.35
+          },
+          {
+            "channel_id": "OBS_IMPULSE",
+            "obs_msg_id": "0bc87612d52e4133949c1763eed37690",
+            "payload_type": "OBS_IMPULSE",
+            "quality_scalar": 1.0,
+            "ts_global_ms": 1786223949739,
+            "weight_applied": 0.2
+          },
+          {
+            "channel_id": "OBS_RFID_TAG",
+            "obs_msg_id": "9b4ce69233d449668d9f0c6c29120334",
+            "payload_type": "OBS_RFID_TAG",
+            "quality_scalar": 1.0,
+            "ts_global_ms": 1786223949742,
+            "weight_applied": 0.25
+          },
+          {
+            "channel_id": "OBS_CAM_FEATURES",
+            "obs_msg_id": "4cdedc793b32407bbf9fea2531297275",
+            "payload_type": "OBS_CAM_FEATURES",
+            "quality_scalar": 1.0,
+            "ts_global_ms": 1786223949744,
+            "weight_applied": 0.12
+          },
+          {
+            "channel_id": "OBS_MIC_EVENT",
+            "obs_msg_id": "7336d8e9966e4265a55534f261bf9587",
+            "payload_type": "OBS_MIC_EVENT",
+            "quality_scalar": 1.0,
+            "ts_global_ms": 1786223949745,
+            "weight_applied": 0.1
+          }
+        ],
+        "decision_class": "CONFLICT",
+        "eng_bench_label": "ENGINEERING_FUSION_NOT_CLINICAL_COUNT",
+        "evidence_id": "fus12445291fb0c4ce6",
+        "fusion_policy_id": "fusion_policy_v0",
+        "human_labelable_summary": "Disposal passage evidence (non-authoritative). modalities=['CAM', 'IMPULSE', 'IR', 'MIC', 'RFID'] band=HIGH kappa=0.920 conflicts=['C-01']",
+        "qualitative_flags": [
+          "mass_delta_flat",
+          "rfid_yes_mass_no"
+        ],
+        "reason_codes": [
+          "C-01",
+          "mass_delta_flat",
+          "rfid_yes_mass_no"
+        ],
+        "schema_id": "ORSP.IF.FUS.EVIDENCE.v1",
+        "scope_id": "SCP-SWC-THROAT",
+        "severity_hint": "ADVISORY",
+        "sync_class": "NOMINAL",
+        "tag_ids_observed": [
+          "tag-0000"
+        ],
+        "ts_case_ms": 0,
+        "ts_global_ms": 1786223949735,
+        "why": {
+          "band": "HIGH",
+          "caps_applied": [
+            "conflict_penalty"
+          ],
+          "channel_status": {
+            "CAM": "present",
+            "IMPULSE": "present",
+            "IR": "present_ok",
+            "MASS_UP": "absent_or_flat",
+            "MIC": "present",
+            "RFID": "present"
+          },
+          "conflict_codes": [
+            "C-01"
+          ],
+          "conflict_state": "UNRESOLVED",
+          "contributors_missing": [
+            "MASS"
+          ],
+          "contributors_present": [
+            "CAM",
+            "IMPULSE",
+            "IR",
+            "MIC",
+            "RFID"
+          ],
+          "decision_class": "CONFLICT",
+          "independent_pair": true,
+          "kappa": 0.92,
+          "n_contributors": 5,
+          "narrative_steps": [
+            "Policy fusion_policy_v0 scored disposal-window evidence.",
+            "Present modalities: ['CAM', 'IMPULSE', 'IR', 'MIC', 'RFID'].",
+            "Missing modalities: ['MASS'].",
+            "Contributors=5; independent_pair=True.",
+            "Sync=NOMINAL (cap=1.0).",
+            "Conflict=UNRESOLVED codes=['C-01'].",
+            "Caps applied: ['conflict_penalty'].",
+            "Result band=HIGH kappa=0.920 decision=CONFLICT.",
+            "Non-authoritative engineering interpretation \u2014 not a legal count."
+          ],
+          "policy_id": "fusion_policy_v0",
+          "qualitative_flags": [
+            "mass_delta_flat",
+            "rfid_yes_mass_no"
+          ],
+          "source": "DETERMINISTIC_ENGINE_NOT_LLM",
+          "sync_cap": 1.0,
+          "sync_class": "NOMINAL",
+          "why_not_high": []
+        },
+        "window_ms": 300
+      }
+    ]
+  },
+  "expected": "RFID vs mass disagreement annotated (not merely any FUS)",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-016",
+    "SNS-033"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-FUS-004",
+  "ts_ms": 1786223949744
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "rejected=True n_rejects=1",
+  "error": "",
+  "evidence": {},
+  "expected": "integrator count OBX/FHIR Quantity rejected",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-025",
+  "ts_ms": 1786223949652
+}

@@ -1,0 +1,23 @@
+ORSP FINAL GATE
+===============
+software_version=orsp-eng-0.3.0
+fusion_policy=fusion_policy_v0
+git_commit=unavailable
+cwd=C:\Users\gandh\Downloads\workspace-019fe318-3217-7239-b930-7cee49b7c913\or-safety-platform\eng
+
+pytest           PASS      966.5 ms  57 passed in 0.66s
+VPM              PASS     3379.5 ms  counts={'PASS': 55} n=55
+GT_isolation     PASS       20.8 ms  fp_match=True n=1
+NOCOUNT          PASS        0.2 ms  hits=6 ai_blocked=True hosp=True
+FUSION           PASS       21.5 ms  nominal=True rfid_only=True sync=True bypass=True poison_hits=True
+AUDIT            PASS        0.2 ms  post_seal_reject=True export_ok=True tamper=True
+SECURITY         PASS        0.1 ms  verify=True tamper_fail=True unsigned=True rbac=True
+AI_POLICY        PASS        8.4 ms  mal=True anon=True off=True good=True
+REPLAY           PASS       48.2 ms  same_seed=True diff_scn=True assert_det=True
+SCN_CATALOG      PASS       36.4 ms  catalog=30 missing=[] smoke=[{'id': 'SCN-03', 'n_obs': 6, 'n_gt': 1, 'ok': True}, {'id': 'SCN-07', 'n_obs': 5, 'n_gt': 1, 'ok': True}, {'id': 'SCN-23', 'n_obs': 1, 'n_gt': 1, 'ok': True}, {'id': 'SCN-26', 'n_obs': 30, 'n_gt': 5, 'ok': True}]
+UI_BACKEND       PASS      103.1 ms  nominal_obs=6 fus=1 bypass_obs=1
+PERFORMANCE      PASS     6662.7 ms  fus_p50=3.7337 fus_p95=3.9391 fus_p99=4.162 e2e_p95=9.7975 n_fus=80 hw=NOT_RUN_HW_REQUIRED
+
+FINAL STATUS: PASS
+wrote C:\Users\gandh\Downloads\workspace-019fe318-3217-7239-b930-7cee49b7c913\or-safety-platform\eng\FINAL_GATE_RESULT.json
+

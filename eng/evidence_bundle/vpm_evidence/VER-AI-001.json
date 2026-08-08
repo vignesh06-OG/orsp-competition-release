@@ -1,0 +1,13 @@
+{
+  "actual": "ok=True refs=['fus016758b3fcde41e6'] text=Evidence fus016758b3fcde41e6: band=HIGH, decision=NORMAL, conflict=NONE, contributors=5, policy=fusion_policy_v0. Non-au",
+  "error": "",
+  "evidence": {},
+  "expected": "advisory summarizes with evidence refs; no forbidden claims",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-AI-001",
+  "ts_ms": 1786223949661
+}

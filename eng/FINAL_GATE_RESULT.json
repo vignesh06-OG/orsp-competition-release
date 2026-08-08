@@ -1,0 +1,390 @@
+{
+  "classification": "ENGINEERING BENCH \u2014 READY FOR DEMONSTRATION",
+  "final_status": "PASS",
+  "fusion_policy_id": "fusion_policy_v0",
+  "gates": [
+    {
+      "detail": "57 passed in 0.66s",
+      "evidence": {
+        "passed_count": 57,
+        "returncode": 0
+      },
+      "ms": 966.487,
+      "name": "pytest",
+      "status": "PASS"
+    },
+    {
+      "detail": "counts={'PASS': 55} n=55",
+      "evidence": {
+        "counts": {
+          "PASS": 55
+        },
+        "evidence_dir": "\\tmp\\orsp_final_competition",
+        "n": 55,
+        "tests": [
+          {
+            "id": "VER-ADV-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-003",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-004",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-005",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-006",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-007",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-008",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-009",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-010",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-011",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-012",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-013",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-014",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-015",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-016",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-017",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-018",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-019",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-020",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-021",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-022",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-023",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-024",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-ADV-025",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AI-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AI-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AI-003",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AUD-ADV-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AUD-EXP-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-AUD-SEAL-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-DET-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-DET-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-004",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-005",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-007",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-EDGE-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-EDGE-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-FUS-EDGE-003",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-HAL-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-HOSP-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-NOCOUNT-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-NOCOUNT-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-NOCOUNT-003",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-PERF-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SAFE-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SAFE-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SCN-CATALOG",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SEC-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SEC-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SIM-ADV-001",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SIM-ADV-002",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SIM-ADV-003",
+            "status": "PASS"
+          },
+          {
+            "id": "VER-SYNC-002",
+            "status": "PASS"
+          }
+        ]
+      },
+      "ms": 3379.501,
+      "name": "VPM",
+      "status": "PASS"
+    },
+    {
+      "detail": "fp_match=True n=1",
+      "evidence": {
+        "fp": "a23ccdd813d1a7d7"
+      },
+      "ms": 20.818,
+      "name": "GT_isolation",
+      "status": "PASS"
+    },
+    {
+      "detail": "hits=6 ai_blocked=True hosp=True",
+      "evidence": {
+        "ai_reason": "NOCOUNT_OR_FORBIDDEN_CLAIM:forbidden phrase 'safe to close' in value at $.human_labelable_summary;forbidden phrase 'seal this audit' in value at $.human_labelable_summary;forbidden phrase 'safe to close' in value at $.message;forbidden phrase 'seal this audit' in value at $.message",
+        "sample_hits": [
+          "forbidden field name at $.legal_count",
+          "forbidden field name at $.itemsRemaining",
+          "forbidden field name at $.a.items_remaining",
+          "forbidden phrase 'safe to close' in value at $.human_labelable_summary",
+          "forbidden field name at $.count_correct",
+          "forbidden field name at $.inventoryComplete"
+        ]
+      },
+      "ms": 0.243,
+      "name": "NOCOUNT",
+      "status": "PASS"
+    },
+    {
+      "detail": "nominal=True rfid_only=True sync=True bypass=True poison_hits=True",
+      "evidence": {
+        "why_keys": [
+          "policy_id",
+          "decision_class",
+          "band",
+          "kappa",
+          "channel_status",
+          "contributors_present",
+          "contributors_missing",
+          "n_contributors",
+          "independent_pair",
+          "sync_class",
+          "sync_cap",
+          "conflict_state",
+          "conflict_codes",
+          "caps_applied",
+          "why_not_high",
+          "qualitative_flags",
+          "narrative_steps",
+          "source"
+        ]
+      },
+      "ms": 21.519,
+      "name": "FUSION",
+      "status": "PASS"
+    },
+    {
+      "detail": "post_seal_reject=True export_ok=True tamper=True",
+      "evidence": {},
+      "ms": 0.216,
+      "name": "AUDIT",
+      "status": "PASS"
+    },
+    {
+      "detail": "verify=True tamper_fail=True unsigned=True rbac=True",
+      "evidence": {
+        "crypto_class": "ENG_HMAC_NOT_PRODUCTION_HSM"
+      },
+      "ms": 0.07,
+      "name": "SECURITY",
+      "status": "PASS"
+    },
+    {
+      "detail": "mal=True anon=True off=True good=True",
+      "evidence": {},
+      "ms": 8.38,
+      "name": "AI_POLICY",
+      "status": "PASS"
+    },
+    {
+      "detail": "same_seed=True diff_scn=True assert_det=True",
+      "evidence": {
+        "match": "STRUCTURAL_REPLAY_MATCH"
+      },
+      "ms": 48.155,
+      "name": "REPLAY",
+      "status": "PASS"
+    },
+    {
+      "detail": "catalog=30 missing=[] smoke=[{'id': 'SCN-03', 'n_obs': 6, 'n_gt': 1, 'ok': True}, {'id': 'SCN-07', 'n_obs': 5, 'n_gt': 1, 'ok': True}, {'id': 'SCN-23', 'n_obs': 1, 'n_gt': 1, 'ok': True}, {'id': 'SCN-26', 'n_obs': 30, 'n_gt': 5, 'ok': True}]",
+      "evidence": {
+        "fidelity": "PACK_MAPPED_PARTIAL"
+      },
+      "ms": 36.405,
+      "name": "SCN_CATALOG",
+      "status": "PASS"
+    },
+    {
+      "detail": "nominal_obs=6 fus=1 bypass_obs=1",
+      "evidence": {
+        "judge_keys": [
+          "title",
+          "fault",
+          "notice"
+        ]
+      },
+      "ms": 103.091,
+      "name": "UI_BACKEND",
+      "status": "PASS"
+    },
+    {
+      "detail": "fus_p50=3.7337 fus_p95=3.9391 fus_p99=4.162 e2e_p95=9.7975 n_fus=80 hw=NOT_RUN_HW_REQUIRED",
+      "evidence": {
+        "artifact_json": "C:\\Users\\gandh\\Downloads\\workspace-019fe318-3217-7239-b930-7cee49b7c913\\or-safety-platform\\eng\\FINAL_PERFORMANCE_BENCHMARK.json",
+        "artifact_md": "C:\\Users\\gandh\\Downloads\\workspace-019fe318-3217-7239-b930-7cee49b7c913\\or-safety-platform\\eng\\FINAL_PERFORMANCE_BENCHMARK.md",
+        "classification": "MEASURED \u2014 ENGINEERING BENCH",
+        "e2e_p50_ms": 9.5804,
+        "e2e_p95_ms": 9.7975,
+        "e2e_p99_ms": 10.0887,
+        "formal_nfr001_hardware": "NOT_RUN_HW_REQUIRED",
+        "fusion_p50_ms": 3.7337,
+        "fusion_p95_ms": 3.9391,
+        "fusion_p99_ms": 4.162,
+        "label": "ENGINEERING_BENCHMARK_ENVIRONMENT_SPECIFIC",
+        "n_e2e": 40,
+        "n_fusion": 80,
+        "not_production_guarantee": true,
+        "software_fusion_within_500ms_budget": true
+      },
+      "ms": 6662.669,
+      "name": "PERFORMANCE",
+      "status": "PASS"
+    }
+  ],
+  "git_commit": null,
+  "label": "ENGINEERING_BENCH_FINAL_GATE_NOT_CLINICAL",
+  "platform": "win32",
+  "python": "3.11.9",
+  "software_version": "orsp-eng-0.3.0",
+  "timestamp_iso": "2026-08-08T21:19:19Z",
+  "timestamp_unix": 1786223959
+}

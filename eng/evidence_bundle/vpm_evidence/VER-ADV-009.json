@@ -1,0 +1,13 @@
+{
+  "actual": "obs=0 gt=1 meta=True",
+  "error": "",
+  "evidence": {},
+  "expected": "network_down drops OBS transport; GT still logged eng-only",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-009",
+  "ts_ms": 1786223949561
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "missing=[] errors=[] n_catalog=30",
+  "error": "",
+  "evidence": {},
+  "expected": "SCN-01..30 present; sample runs ok",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SCN-CATALOG",
+  "ts_ms": 1786223952427
+}

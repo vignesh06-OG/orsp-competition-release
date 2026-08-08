@@ -1,0 +1,13 @@
+{
+  "actual": "syncs={'DEGRADED'} n_fus=1 kappas=[0.4]",
+  "error": "",
+  "evidence": {},
+  "expected": "clock rollback marks sync DEGRADED; fusion kappa capped if present",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-023",
+  "ts_ms": 1786223949635
+}

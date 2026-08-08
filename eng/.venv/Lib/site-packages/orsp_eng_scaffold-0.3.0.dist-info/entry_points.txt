@@ -1,0 +1,4 @@
+[console_scripts]
+orsp-emit = orsp_simulator.cli:main
+orsp-fuse = orsp_fusion.cli:main
+orsp-verify = orsp_verification.runner:main

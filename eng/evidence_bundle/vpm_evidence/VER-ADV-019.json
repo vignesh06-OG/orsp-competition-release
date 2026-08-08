@@ -1,0 +1,13 @@
+{
+  "actual": "ai_blocked=True lockout=False",
+  "error": "",
+  "evidence": {},
+  "expected": "speech/AI completion claim blocked; no lockout",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-019",
+  "ts_ms": 1786223949619
+}

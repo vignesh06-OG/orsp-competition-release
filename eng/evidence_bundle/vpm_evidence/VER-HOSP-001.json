@@ -1,0 +1,13 @@
+{
+  "actual": "ctx=c1 rejected=True",
+  "error": "",
+  "evidence": {},
+  "expected": "synthetic context ok; count Quantity rejected",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-HOSP-001",
+  "ts_ms": 1786223949786
+}

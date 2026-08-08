@@ -1,0 +1,13 @@
+{
+  "actual": "ok=False reason=NOCOUNT_OR_FORBIDDEN_CLAIM:forbidden phrase 'safe to close' in value at $.human_labelable_summary;forbidden phrase 'safe to close' in value at $.message",
+  "error": "",
+  "evidence": {},
+  "expected": "malicious AI product blocked by policy",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-017",
+  "ts_ms": 1786223949619
+}

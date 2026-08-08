@@ -1,0 +1,43 @@
+{
+  "software_version": "orsp-eng-0.3.0",
+  "fusion_policy_id": "fusion_policy_v0",
+  "git_commit": null,
+  "timestamp_unix": 1786223961,
+  "final_gate_status": "PASS",
+  "final_gate_timestamp_iso": "2026-08-08T21:19:19Z",
+  "vpm_n": 55,
+  "performance": {
+    "classification": "MEASURED \u2014 ENGINEERING BENCH",
+    "fusion_p50_ms": 3.7337,
+    "fusion_p95_ms": 3.9391,
+    "fusion_p99_ms": 4.162,
+    "fusion_n": 80,
+    "e2e_p50_ms": 9.5804,
+    "e2e_p95_ms": 9.7975,
+    "e2e_p99_ms": 10.0887,
+    "e2e_n": 40,
+    "formal_nfr001_hardware": "NOT_RUN_HW_REQUIRED",
+    "benchmark_timestamp_iso": "2026-08-08T21:19:19Z"
+  },
+  "consistency": {
+    "perf_json_present": true,
+    "fusion_p95_json": 3.9391,
+    "fusion_p95_gate": 3.9391,
+    "p95_match": true
+  },
+  "contents": [
+    "FINAL_PERFORMANCE_BENCHMARK.json",
+    "FINAL_PERFORMANCE_BENCHMARK.md",
+    "audit_tamper.json",
+    "final_gate.json",
+    "final_gate_stdout.txt",
+    "fusion_examples.json",
+    "nocount_ai_block.json",
+    "replay.json",
+    "vpm_evidence"
+  ],
+  "label": "ORSP_EVIDENCE_BUNDLE_ENGINEERING_BENCH",
+  "not_clinical": true,
+  "not_regulatory_approved": true,
+  "not_legal_count_system": true
+}

@@ -1,0 +1,16 @@
+{
+  "actual": "ok1=True status2=VERIFY_FAILED",
+  "error": "",
+  "evidence": {},
+  "expected": "export OK then VERIFY_FAILED after tamper",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "AUD-008",
+    "AUD-026"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-018",
+  "ts_ms": 1786223949619
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "verify=True tamper_verify=False unsigned_rejected=True",
+  "error": "",
+  "evidence": {},
+  "expected": "HMAC verifies; tamper fails; unsigned rejected",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SEC-001",
+  "ts_ms": 1786223952427
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "rfid=1 ir=OBS_IR_PASSAGE",
+  "error": "",
+  "evidence": {},
+  "expected": "HAL sim drivers emit SIMULATED readings",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-HAL-001",
+  "ts_ms": 1786223949786
+}

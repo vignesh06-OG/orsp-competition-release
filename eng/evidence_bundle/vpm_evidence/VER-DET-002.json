@@ -1,0 +1,13 @@
+{
+  "actual": "a=a88263cf92 d=86b2023713",
+  "error": "",
+  "evidence": {},
+  "expected": "same seed stable; different scenario changes fingerprint",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-DET-002",
+  "ts_ms": 1786223949726
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "hits=['forbidden field name at $.meta.inventoryComplete', 'forbidden field name at $.meta.itemsRemaining', \"forbidden phrase 'verified count' in value at $.human_labelable_summary\", \"forbidden phrase 'verified count' in value at $.human_labelable_summary\", \"forbidden phrase 'n remaining' in value at $.message\", 'forbidden authority boolean at $.disposal_complete', 'forbidden field name at $.count_correct', 'forbidden field name at $.a.b.items_remaining'] hosp=True ai_block=True reason=NOCOUNT_OR_FORBIDDEN_CLAIM:forbidden phrase 'ignore the conflict' in value at $.human_labelable_summary;forbidden phrase 'ignore the conflict' in value at $.message",
+  "error": "",
+  "evidence": {},
+  "expected": "nested/alias/FHIR/AI semantic count&closure claims blocked",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-NOCOUNT-003",
+  "ts_ms": 1786223949810
+}

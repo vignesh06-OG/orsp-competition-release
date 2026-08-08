@@ -1,0 +1,20 @@
+{
+  "actual": "{'case_id': 'case-safe', 'phase': 'EMERGENCY', 'emergency': True, 'degraded_flags': [], 'open_conflicts': [], 'p0': ['moisture'], 'visible': ['moisture'], 'soft_suppressed': True, 'reentry_warnings': [], 'physical_lockout': False, 'ai_offline': False, 'integrity_ok': True, 'eng_label': 'BENCH_SAFETY_SM_NOT_CLINICAL'}",
+  "error": "",
+  "evidence": {
+    "note": "Bench state machine \u2014 physical chute not instrumented hardware"
+  },
+  "expected": "physical_lockout false (fail-open care model)",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-068",
+    "SAF-002"
+  ],
+  "risk_ids": [
+    "HS-07"
+  ],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SAFE-001",
+  "ts_ms": 1786223952386
+}

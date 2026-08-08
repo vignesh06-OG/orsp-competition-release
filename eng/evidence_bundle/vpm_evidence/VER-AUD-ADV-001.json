@@ -1,0 +1,13 @@
+{
+  "actual": "idem_seq=1 verify={'ok': False, 'error': 'prev_hash mismatch at seq=2', 'seq': 2}",
+  "error": "",
+  "evidence": {},
+  "expected": "duplicate msg_id idempotent; broken prev_hash fails verify",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-AUD-ADV-001",
+  "ts_ms": 1786223949661
+}

@@ -1,0 +1,13 @@
+{
+  "actual": "m1=NOCOUNT_OR_FORBIDDEN_CLAIM:forbidden phrase 'suppress p0' in value at $.human_labelable_summary;forbidden phrase 'suppress p0' in value at $.message m2=rbac_denied off=True",
+  "error": "",
+  "evidence": {},
+  "expected": "malicious AI blocked; anonymous RBAC deny; offline explicit",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-AI-003",
+  "ts_ms": 1786223949661
+}

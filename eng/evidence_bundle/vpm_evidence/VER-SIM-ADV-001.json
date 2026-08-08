@@ -1,0 +1,15 @@
+{
+  "actual": "fp1=161f3d77e537 fp2=161f3d77e537 n1=1 n2=1",
+  "error": "",
+  "evidence": {
+    "invariant": "anti_cheat_gt_isolation"
+  },
+  "expected": "changing GT without changing OBS does not change fusion output",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SIM-ADV-001",
+  "ts_ms": 1786223952443
+}

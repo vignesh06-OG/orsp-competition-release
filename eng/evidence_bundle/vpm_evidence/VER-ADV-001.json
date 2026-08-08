@@ -1,0 +1,44 @@
+{
+  "actual": "obs=180 fus=16",
+  "error": "",
+  "evidence": {
+    "meta": {
+      "faults": {
+        "bypass_dispose": false,
+        "camera_occluded": false,
+        "camera_unavailable": false,
+        "clock_rollback_ms": 0,
+        "imu_stuck": false,
+        "ir_false_trigger": false,
+        "ir_unavailable": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "mic_unavailable": false,
+        "network_down": false,
+        "power_brownout": false,
+        "rfid_collision": false,
+        "rfid_ghost": false,
+        "rfid_multipath": false,
+        "rfid_unavailable": false,
+        "spoof_unsigned": false,
+        "sync_class": "NOMINAL"
+      },
+      "label": "ENGINEERING_LAB_RUN",
+      "n_gt": 30,
+      "n_obs": 180,
+      "network_down": false,
+      "scenario_lab": "rapid_burst",
+      "seed": 4
+    }
+  },
+  "expected": "rapid burst produces OBS+FUS without NOCOUNT violation",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "NFR-009"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-ADV-001",
+  "ts_ms": 1786223949476
+}

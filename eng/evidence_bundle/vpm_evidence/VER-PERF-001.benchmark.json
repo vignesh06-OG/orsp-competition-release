@@ -1,0 +1,255 @@
+{
+  "benchmark_pass": true,
+  "classification": "MEASURED \u2014 ENGINEERING BENCH",
+  "command": "python tools/bench_performance.py",
+  "environment": {
+    "cwd": "C:\\Users\\gandh\\Downloads\\workspace-019fe318-3217-7239-b930-7cee49b7c913\\or-safety-platform\\eng",
+    "machine": "AMD64",
+    "platform": "win32",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.11.9",
+    "release": "10",
+    "system": "Windows"
+  },
+  "evidence_status": "MEASURED_ENGINEERING_BENCH",
+  "formal_nfr001_hardware": "NOT_RUN_HW_REQUIRED",
+  "fusion_policy_id": "fusion_policy_v0",
+  "git_commit": null,
+  "label": "ENGINEERING_BENCHMARK_ENVIRONMENT_SPECIFIC",
+  "methodology": {
+    "deterministic_seeds": true,
+    "excludes": [
+      "UI/browser rendering",
+      "physical IR/RFID hardware",
+      "network stack to devices",
+      "association window wait time (events pre-associated in OBS list)"
+    ],
+    "fusion": "orsp_fusion.engine.FusionEngine.fuse_obs_stream",
+    "percentile_method": "linear_interpolation_sorted_samples",
+    "stimuli": "orsp_simulator.lab.lab_emit real world physics \u2192 ICD OBS",
+    "timer": "time.perf_counter wall milliseconds",
+    "warmup_per_workload": 3
+  },
+  "not_a_production_guarantee": true,
+  "not_clinical_performance": true,
+  "not_regulatory_claim": true,
+  "parameters": {
+    "cold_fusion_ms_single_sample": 3.785,
+    "cold_fusion_n_fus": 1,
+    "n_burst": 15,
+    "n_e2e": 20,
+    "n_fusion": 40,
+    "n_stage": 20,
+    "seed": 1,
+    "stimulus_prep_ms_not_in_stage_stats": 169.9517,
+    "warmup": 3
+  },
+  "regression_guard": {
+    "e2e_ok": true,
+    "fusion_ok": true,
+    "pass": true,
+    "rationale": "Relative guard against broken code paths / infinite loops on this host; not a product latency requirement.",
+    "rule": "p95 <= max(50 * p50, 1000ms) for fusion_nominal and e2e",
+    "type": "intra_run_catastrophic_guard"
+  },
+  "regression_guard_pass": true,
+  "requirements_trace": {
+    "NFR-001": {
+      "formal_product_pass_fail": "NOT_APPLICABLE_ON_SOFTWARE_BENCH_ALONE",
+      "hardware_path_status": "NOT_RUN_HW_REQUIRED",
+      "requirement_id": "ORSP-SRS-NFR-001",
+      "software_fusion_characterization": {
+        "design_budget_compute_after_window_ms": 10.0,
+        "design_budget_fus_emit_after_window_p95_ms": 500.0,
+        "measured_p95_ms": 4.2185,
+        "metric": "fuse_obs_stream on pre-built nominal OBS (post-physics)",
+        "note": "Software-only characterization on this host. Does not substitute for wired ME-system NFR-001 verification with physical IR trigger and association window timing.",
+        "within_10ms_compute_design_target": true,
+        "within_500ms_software_budget": true
+      },
+      "statement": "E2E dual-IR disposal trigger \u2192 fused Evidence Object \u2264 500 ms + association window (300 ms) at p95 under nominal load"
+    },
+    "NFR-085": {
+      "note": "NFR-085 performance metric logging \u2014 bench emits this artifact",
+      "requirement_id": "ORSP-SRS-NFR-related logging"
+    },
+    "policy_latency_budgets_ms": {
+      "fus_emit_after_window_p95": 500,
+      "haz_to_hub_p95": 50,
+      "ir_to_fus_compute_after_window": 10
+    }
+  },
+  "schema": "ORSP.PERF.BENCH.v2",
+  "software_fusion_within_500ms_budget": true,
+  "software_version": "orsp-eng-0.3.0",
+  "timestamp_iso": "2026-08-08T21:19:12Z",
+  "timestamp_unix": 1786223952,
+  "validity": {
+    "all_stats_present": true,
+    "min_n": 15,
+    "nontrivial_n": true,
+    "p95_gte_p50": true,
+    "p99_gte_p95": true
+  },
+  "workloads": {
+    "advisory_after_fusion": {
+      "description": "Fusion + AdvisoryEngine.summarize_fusion",
+      "stats": {
+        "max_ms": 3.9665,
+        "mean_ms": 3.7933,
+        "median_ms": 3.7836,
+        "min_ms": 3.6581,
+        "n": 20,
+        "p50_ms": 3.7836,
+        "p95_ms": 3.9253,
+        "p99_ms": 3.9583,
+        "stdev_ms": 0.0894,
+        "warmup_discarded": 3
+      }
+    },
+    "audit_append_seal_full_nominal": {
+      "description": "AuditLog append all nominal OBS+FUS then seal+export",
+      "stats": {
+        "max_ms": 4.2127,
+        "mean_ms": 4.0537,
+        "median_ms": 4.0393,
+        "min_ms": 3.9655,
+        "n": 15,
+        "p50_ms": 4.0393,
+        "p95_ms": 4.1777,
+        "p99_ms": 4.2057,
+        "stdev_ms": 0.0623,
+        "warmup_discarded": 3
+      }
+    },
+    "e2e_lab_fusion_safety_advisory_audit": {
+      "description": "lab_emit\u2192fusion\u2192safety\u2192advisory\u2192audit seal (software E2E)",
+      "last": {
+        "adv_ok": true,
+        "export": "OK",
+        "lockout": false,
+        "n_fus": 1,
+        "n_obs": 6
+      },
+      "scenario": "nominal",
+      "seed": 1,
+      "stats": {
+        "max_ms": 15.076,
+        "mean_ms": 9.7964,
+        "median_ms": 9.5303,
+        "min_ms": 9.3139,
+        "n": 20,
+        "p50_ms": 9.5303,
+        "p95_ms": 10.4057,
+        "p99_ms": 14.1419,
+        "stdev_ms": 1.2239,
+        "warmup_discarded": 3
+      }
+    },
+    "fusion_nominal_stream": {
+      "description": "FusionEngine.fuse_obs_stream on fixed nominal OBS list",
+      "n_fus_last": 1,
+      "n_obs": 6,
+      "scenario": "nominal",
+      "seed": 1,
+      "stats": {
+        "max_ms": 5.5647,
+        "mean_ms": 3.8986,
+        "median_ms": 3.8189,
+        "min_ms": 3.6494,
+        "n": 40,
+        "p50_ms": 3.8189,
+        "p95_ms": 4.2185,
+        "p99_ms": 5.2164,
+        "stdev_ms": 0.3221,
+        "warmup_discarded": 3
+      }
+    },
+    "fusion_rapid_burst_stream": {
+      "description": "Fusion on rapid_burst OBS (stress)",
+      "n_fus_last": 16,
+      "n_obs": 180,
+      "scenario": "rapid_burst",
+      "seed": 1,
+      "stats": {
+        "max_ms": 74.0522,
+        "mean_ms": 69.6944,
+        "median_ms": 69.5023,
+        "min_ms": 68.2509,
+        "n": 15,
+        "p50_ms": 69.5023,
+        "p95_ms": 72.01,
+        "p99_ms": 73.6437,
+        "stdev_ms": 1.4036,
+        "warmup_discarded": 3
+      }
+    },
+    "fusion_rfid_ghost_stream": {
+      "description": "Fusion on rfid_ghost OBS",
+      "n_obs": 6,
+      "scenario": "rfid_ghost",
+      "seed": 1,
+      "stats": {
+        "max_ms": 4.2305,
+        "mean_ms": 4.03,
+        "median_ms": 4.0257,
+        "min_ms": 3.8679,
+        "n": 20,
+        "p50_ms": 4.0257,
+        "p95_ms": 4.2203,
+        "p99_ms": 4.2285,
+        "stdev_ms": 0.0981,
+        "warmup_discarded": 3
+      }
+    },
+    "lab_emit_nominal": {
+      "description": "Real lab_emit('nominal') OBS generation via world physics",
+      "scenario": "nominal",
+      "seed": 1,
+      "stats": {
+        "max_ms": 7.633,
+        "mean_ms": 5.5551,
+        "median_ms": 5.4411,
+        "min_ms": 5.1859,
+        "n": 20,
+        "p50_ms": 5.4411,
+        "p95_ms": 5.8722,
+        "p99_ms": 7.2808,
+        "stdev_ms": 0.5014,
+        "warmup_discarded": 3
+      }
+    },
+    "replay_scn03": {
+      "description": "run_replayable(SCN-03) structural fingerprint path",
+      "scenario": "SCN-03",
+      "seed": 1,
+      "stats": {
+        "max_ms": 9.4065,
+        "mean_ms": 9.2284,
+        "median_ms": 9.2384,
+        "min_ms": 9.0595,
+        "n": 15,
+        "p50_ms": 9.2384,
+        "p95_ms": 9.3984,
+        "p99_ms": 9.4049,
+        "stdev_ms": 0.108,
+        "warmup_discarded": 3
+      }
+    },
+    "safety_eval_after_fusion": {
+      "description": "Fusion + CaseSafetyState conflict ingest",
+      "stats": {
+        "max_ms": 3.7934,
+        "mean_ms": 3.6692,
+        "median_ms": 3.6643,
+        "min_ms": 3.6057,
+        "n": 20,
+        "p50_ms": 3.6643,
+        "p95_ms": 3.7867,
+        "p99_ms": 3.7921,
+        "stdev_ms": 0.0489,
+        "warmup_discarded": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "nominal": {
+    "meta": {
+      "network_down": false,
+      "scenario_lab": "nominal",
+      "seed": 42,
+      "faults": {
+        "rfid_unavailable": false,
+        "rfid_ghost": false,
+        "rfid_multipath": false,
+        "rfid_collision": false,
+        "ir_unavailable": false,
+        "ir_false_trigger": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "camera_unavailable": false,
+        "camera_occluded": false,
+        "mic_unavailable": false,
+        "imu_stuck": false,
+        "sync_class": "NOMINAL",
+        "clock_rollback_ms": 0,
+        "network_down": false,
+        "power_brownout": false,
+        "spoof_unsigned": false,
+        "bypass_dispose": false
+      },
+      "n_obs": 6,
+      "n_gt": 1,
+      "label": "ENGINEERING_LAB_RUN"
+    },
+    "n_obs": 6,
+    "n_gt": 1,
+    "gt_acts": [
+      "GT_DISPOSE_PASS"
+    ],
+    "gt_label": "ENGINEERING_GROUND_TRUTH_NOT_FUSION_INPUT",
+    "fus": [
+      {
+        "band": "HIGH",
+        "kappa": 1.0,
+        "decision": "NORMAL",
+        "conflict": "NONE",
+        "codes": [],
+        "why": {
+          "policy_id": "fusion_policy_v0",
+          "decision_class": "NORMAL",
+          "band": "HIGH",
+          "kappa": 1.0,
+          "channel_status": {
+            "IR": "present_ok",
+            "IMPULSE": "present",
+            "RFID": "present",
+            "MASS_UP": "present",
+            "CAM": "present",
+            "MIC": "present"
+          },
+          "contributors_present": [
+            "CAM",
+            "IMPULSE",
+            "IR",
+            "MASS",
+            "MIC",
+            "RFID"
+          ],
+          "contributors_missing": [],
+          "n_contributors": 6,
+          "independent_pair": true,
+          "sync_class": "NOMINAL",
+          "sync_cap": 1.0,
+          "conflict_state": "NONE",
+          "conflict_codes": [],
+          "caps_applied": [],
+          "why_not_high": [],
+          "qualitative_flags": [],
+          "narrative_steps": [
+            "Policy fusion_policy_v0 scored disposal-window evidence.",
+            "Present modalities: ['CAM', 'IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'].",
+            "Missing modalities: [].",
+            "Contributors=6; independent_pair=True.",
+            "Sync=NOMINAL (cap=1.0).",
+            "Conflict=NONE codes=['none'].",
+            "Caps applied: ['none'].",
+            "Result band=HIGH kappa=1.000 decision=NORMAL.",
+            "Non-authoritative engineering interpretation \u2014 not a legal count."
+          ],
+          "source": "DETERMINISTIC_ENGINE_NOT_LLM"
+        },
+        "contributors": [
+          "OBS_IR_PASSAGE",
+          "OBS_IMPULSE",
+          "OBS_RFID_TAG",
+          "OBS_CAM_FEATURES",
+          "OBS_MIC_EVENT",
+          "OBS_MASS_DELTA"
+        ],
+        "nocount_clean": true
+      }
+    ],
+    "obs_types": [
+      "OBS_CAM_FEATURES",
+      "OBS_IMPULSE",
+      "OBS_IR_PASSAGE",
+      "OBS_MASS_DELTA",
+      "OBS_MIC_EVENT",
+      "OBS_RFID_TAG"
+    ]
+  },
+  "rfid_ghost": {
+    "meta": {
+      "network_down": false,
+      "scenario_lab": "rfid_ghost",
+      "seed": 42,
+      "faults": {
+        "rfid_unavailable": false,
+        "rfid_ghost": true,
+        "rfid_multipath": true,
+        "rfid_collision": false,
+        "ir_unavailable": false,
+        "ir_false_trigger": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "camera_unavailable": false,
+        "camera_occluded": false,
+        "mic_unavailable": false,
+        "imu_stuck": false,
+        "sync_class": "NOMINAL",
+        "clock_rollback_ms": 0,
+        "network_down": false,
+        "power_brownout": false,
+        "spoof_unsigned": false,
+        "bypass_dispose": false
+      },
+      "n_obs": 6,
+      "n_gt": 1,
+      "label": "ENGINEERING_LAB_RUN"
+    },
+    "n_obs": 6,
+    "n_gt": 1,
+    "gt_acts": [
+      "GT_DISPOSE_PASS"
+    ],
+    "gt_label": "ENGINEERING_GROUND_TRUTH_NOT_FUSION_INPUT",
+    "fus": [
+      {
+        "band": "LOW",
+        "kappa": 0.47,
+        "decision": "CONFLICT",
+        "conflict": "MULTIPATH_SUSPECT",
+        "codes": [
+          "C-MP"
+        ],
+        "why": {
+          "policy_id": "fusion_policy_v0",
+          "decision_class": "CONFLICT",
+          "band": "LOW",
+          "kappa": 0.47,
+          "channel_status": {
+            "IR": "present_ok",
+            "IMPULSE": "present",
+            "RFID": "multipath_suspect",
+            "MASS_UP": "present",
+            "CAM": "present",
+            "MIC": "present"
+          },
+          "contributors_present": [
+            "CAM",
+            "IMPULSE",
+            "IR",
+            "MASS",
+            "MIC",
+            "RFID"
+          ],
+          "contributors_missing": [],
+          "n_contributors": 6,
+          "independent_pair": true,
+          "sync_class": "NOMINAL",
+          "sync_cap": 1.0,
+          "conflict_state": "MULTIPATH_SUSPECT",
+          "conflict_codes": [
+            "C-MP"
+          ],
+          "caps_applied": [
+            "multipath_kappa_cap_0.55",
+            "conflict_penalty"
+          ],
+          "why_not_high": [
+            "rfid_multipath_suspect",
+            "conflicts_C-MP"
+          ],
+          "qualitative_flags": [
+            "multipath_suspect"
+          ],
+          "narrative_steps": [
+            "Policy fusion_policy_v0 scored disposal-window evidence.",
+            "Present modalities: ['CAM', 'IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'].",
+            "Missing modalities: [].",
+            "Contributors=6; independent_pair=True.",
+            "Sync=NOMINAL (cap=1.0).",
+            "Conflict=MULTIPATH_SUSPECT codes=['C-MP'].",
+            "Caps applied: ['multipath_kappa_cap_0.55', 'conflict_penalty'].",
+            "Result band=LOW kappa=0.470 decision=CONFLICT.",
+            "Non-authoritative engineering interpretation \u2014 not a legal count."
+          ],
+          "source": "DETERMINISTIC_ENGINE_NOT_LLM"
+        },
+        "contributors": [
+          "OBS_IR_PASSAGE",
+          "OBS_IMPULSE",
+          "OBS_RFID_TAG",
+          "OBS_CAM_FEATURES",
+          "OBS_MIC_EVENT",
+          "OBS_MASS_DELTA"
+        ],
+        "nocount_clean": true
+      }
+    ],
+    "obs_types": [
+      "OBS_CAM_FEATURES",
+      "OBS_IMPULSE",
+      "OBS_IR_PASSAGE",
+      "OBS_MASS_DELTA",
+      "OBS_MIC_EVENT",
+      "OBS_RFID_TAG"
+    ]
+  },
+  "bypass": {
+    "meta": {
+      "network_down": false,
+      "scenario_lab": "bypass",
+      "seed": 42,
+      "faults": {
+        "rfid_unavailable": false,
+        "rfid_ghost": false,
+        "rfid_multipath": false,
+        "rfid_collision": false,
+        "ir_unavailable": false,
+        "ir_false_trigger": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "camera_unavailable": false,
+        "camera_occluded": false,
+        "mic_unavailable": false,
+        "imu_stuck": false,
+        "sync_class": "NOMINAL",
+        "clock_rollback_ms": 0,
+        "network_down": false,
+        "power_brownout": false,
+        "spoof_unsigned": false,
+        "bypass_dispose": true
+      },
+      "n_obs": 1,
+      "n_gt": 1,
+      "label": "ENGINEERING_LAB_RUN"
+    },
+    "n_obs": 1,
+    "n_gt": 1,
+    "gt_acts": [
+      "GT_BYPASS_DISPOSE"
+    ],
+    "gt_label": "ENGINEERING_GROUND_TRUTH_NOT_FUSION_INPUT",
+    "fus": [],
+    "obs_types": [
+      "OBS_MASS_DELTA"
+    ]
+  },
+  "sync_lost": {
+    "meta": {
+      "network_down": false,
+      "scenario_lab": "sync_lost",
+      "seed": 42,
+      "faults": {
+        "rfid_unavailable": false,
+        "rfid_ghost": false,
+        "rfid_multipath": false,
+        "rfid_collision": false,
+        "ir_unavailable": false,
+        "ir_false_trigger": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "camera_unavailable": false,
+        "camera_occluded": false,
+        "mic_unavailable": false,
+        "imu_stuck": false,
+        "sync_class": "LOST",
+        "clock_rollback_ms": 0,
+        "network_down": false,
+        "power_brownout": false,
+        "spoof_unsigned": false,
+        "bypass_dispose": false
+      },
+      "n_obs": 6,
+      "n_gt": 1,
+      "label": "ENGINEERING_LAB_RUN"
+    },
+    "n_obs": 6,
+    "n_gt": 1,
+    "gt_acts": [
+      "GT_DISPOSE_PASS"
+    ],
+    "gt_label": "ENGINEERING_GROUND_TRUTH_NOT_FUSION_INPUT",
+    "fus": [
+      {
+        "band": "INVALID",
+        "kappa": 0.0,
+        "decision": "DEGRADED_SYNC",
+        "conflict": "UNRESOLVED",
+        "codes": [],
+        "why": {
+          "policy_id": "fusion_policy_v0",
+          "decision_class": "DEGRADED_SYNC",
+          "band": "INVALID",
+          "kappa": 0.0,
+          "channel_status": {
+            "IR": "present_ok",
+            "IMPULSE": "present",
+            "RFID": "present",
+            "MASS_UP": "present",
+            "CAM": "present",
+            "MIC": "present"
+          },
+          "contributors_present": [
+            "CAM",
+            "IMPULSE",
+            "IR",
+            "MASS",
+            "MIC",
+            "RFID"
+          ],
+          "contributors_missing": [],
+          "n_contributors": 6,
+          "independent_pair": true,
+          "sync_class": "LOST",
+          "sync_cap": 0.0,
+          "conflict_state": "UNRESOLVED",
+          "conflict_codes": [],
+          "caps_applied": [
+            "sync_lost_kappa_zero"
+          ],
+          "why_not_high": [
+            "sync_LOST"
+          ],
+          "qualitative_flags": [
+            "sync_lost_cap"
+          ],
+          "narrative_steps": [
+            "Policy fusion_policy_v0 scored disposal-window evidence.",
+            "Present modalities: ['CAM', 'IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'].",
+            "Missing modalities: [].",
+            "Contributors=6; independent_pair=True.",
+            "Sync=LOST (cap=0.0).",
+            "Conflict=UNRESOLVED codes=['none'].",
+            "Caps applied: ['sync_lost_kappa_zero'].",
+            "Result band=INVALID kappa=0.000 decision=DEGRADED_SYNC.",
+            "Non-authoritative engineering interpretation \u2014 not a legal count."
+          ],
+          "source": "DETERMINISTIC_ENGINE_NOT_LLM"
+        },
+        "contributors": [
+          "OBS_IR_PASSAGE",
+          "OBS_IMPULSE",
+          "OBS_RFID_TAG",
+          "OBS_CAM_FEATURES",
+          "OBS_MIC_EVENT",
+          "OBS_MASS_DELTA"
+        ],
+        "nocount_clean": true
+      }
+    ],
+    "obs_types": [
+      "OBS_CAM_FEATURES",
+      "OBS_IMPULSE",
+      "OBS_IR_PASSAGE",
+      "OBS_MASS_DELTA",
+      "OBS_MIC_EVENT",
+      "OBS_RFID_TAG"
+    ]
+  },
+  "spoof": {
+    "meta": {
+      "network_down": false,
+      "scenario_lab": "spoof",
+      "seed": 42,
+      "faults": {
+        "rfid_unavailable": false,
+        "rfid_ghost": false,
+        "rfid_multipath": false,
+        "rfid_collision": false,
+        "ir_unavailable": false,
+        "ir_false_trigger": false,
+        "load_drift_g_per_s": 0.0,
+        "mass_hand_disturb_g": 0.0,
+        "camera_unavailable": false,
+        "camera_occluded": false,
+        "mic_unavailable": false,
+        "imu_stuck": false,
+        "sync_class": "NOMINAL",
+        "clock_rollback_ms": 0,
+        "network_down": false,
+        "power_brownout": false,
+        "spoof_unsigned": true,
+        "bypass_dispose": false
+      },
+      "n_obs": 6,
+      "n_gt": 1,
+      "label": "ENGINEERING_LAB_RUN"
+    },
+    "n_obs": 6,
+    "n_gt": 1,
+    "gt_acts": [
+      "GT_DISPOSE_PASS"
+    ],
+    "gt_label": "ENGINEERING_GROUND_TRUTH_NOT_FUSION_INPUT",
+    "fus": [
+      {
+        "band": "HIGH",
+        "kappa": 1.0,
+        "decision": "NORMAL",
+        "conflict": "NONE",
+        "codes": [],
+        "why": {
+          "policy_id": "fusion_policy_v0",
+          "decision_class": "NORMAL",
+          "band": "HIGH",
+          "kappa": 1.0,
+          "channel_status": {
+            "IR": "present_ok",
+            "IMPULSE": "present",
+            "RFID": "present",
+            "MASS_UP": "present",
+            "CAM": "present",
+            "MIC": "present"
+          },
+          "contributors_present": [
+            "CAM",
+            "IMPULSE",
+            "IR",
+            "MASS",
+            "MIC",
+            "RFID"
+          ],
+          "contributors_missing": [],
+          "n_contributors": 6,
+          "independent_pair": true,
+          "sync_class": "NOMINAL",
+          "sync_cap": 1.0,
+          "conflict_state": "NONE",
+          "conflict_codes": [],
+          "caps_applied": [],
+          "why_not_high": [],
+          "qualitative_flags": [],
+          "narrative_steps": [
+            "Policy fusion_policy_v0 scored disposal-window evidence.",
+            "Present modalities: ['CAM', 'IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'].",
+            "Missing modalities: [].",
+            "Contributors=6; independent_pair=True.",
+            "Sync=NOMINAL (cap=1.0).",
+            "Conflict=NONE codes=['none'].",
+            "Caps applied: ['none'].",
+            "Result band=HIGH kappa=1.000 decision=NORMAL.",
+            "Non-authoritative engineering interpretation \u2014 not a legal count."
+          ],
+          "source": "DETERMINISTIC_ENGINE_NOT_LLM"
+        },
+        "contributors": [
+          "OBS_IR_PASSAGE",
+          "OBS_IMPULSE",
+          "OBS_RFID_TAG",
+          "OBS_CAM_FEATURES",
+          "OBS_MIC_EVENT",
+          "OBS_MASS_DELTA"
+        ],
+        "nocount_clean": true
+      }
+    ],
+    "obs_types": [
+      "OBS_CAM_FEATURES",
+      "OBS_IMPULSE",
+      "OBS_IR_PASSAGE",
+      "OBS_MASS_DELTA",
+      "OBS_MIC_EVENT",
+      "OBS_RFID_TAG"
+    ]
+  }
+}

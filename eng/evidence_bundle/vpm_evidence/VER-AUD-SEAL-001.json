@@ -1,0 +1,16 @@
+{
+  "actual": "rejected=True verify={'ok': True, 'tip_hash': 'd958f38eabf5d2afa768c1a0f267a5cf479278e601c51b45cd7b495a5df9e6da', 'n_records': 4, 'sealed': True}",
+  "error": "",
+  "evidence": {},
+  "expected": "post-seal OBS rejected; amend ok; chain verifies",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "AUD-001",
+    "AUD-007"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-AUD-SEAL-001",
+  "ts_ms": 1786223949661
+}

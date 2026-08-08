@@ -1,0 +1,129 @@
+{
+  "actual": "{\"n\": 1, \"band\": \"HIGH\", \"mods\": [], \"kappa\": 1.0, \"decision\": \"NORMAL\"}",
+  "error": "",
+  "evidence": {
+    "fus": {
+      "case_id": "case-eng-scn03",
+      "class": "FUS_DISPOSAL_PASSAGE",
+      "confidence_band": "HIGH",
+      "confidence_kappa": 1.0,
+      "conflict_codes": [],
+      "conflict_state": "NONE",
+      "contributors": [
+        {
+          "channel_id": "OBS_IR_PASSAGE",
+          "obs_msg_id": "57197a7c8ec944c38a08739bd833dea2",
+          "payload_type": "OBS_IR_PASSAGE",
+          "quality_scalar": 1.0,
+          "ts_global_ms": 1786223949727,
+          "weight_applied": 0.35
+        },
+        {
+          "channel_id": "OBS_IMPULSE",
+          "obs_msg_id": "2569e8c55e6c49faaec543e9f9b6b213",
+          "payload_type": "OBS_IMPULSE",
+          "quality_scalar": 1.0,
+          "ts_global_ms": 1786223949732,
+          "weight_applied": 0.2
+        },
+        {
+          "channel_id": "OBS_RFID_TAG",
+          "obs_msg_id": "f458d71911d54f76bf9993533b965203",
+          "payload_type": "OBS_RFID_TAG",
+          "quality_scalar": 1.0,
+          "ts_global_ms": 1786223949735,
+          "weight_applied": 0.25
+        },
+        {
+          "channel_id": "OBS_MIC_EVENT",
+          "obs_msg_id": "5e47ddad46a342a08e60273a1fc2ef50",
+          "payload_type": "OBS_MIC_EVENT",
+          "quality_scalar": 1.0,
+          "ts_global_ms": 1786223949767,
+          "weight_applied": 0.1
+        },
+        {
+          "channel_id": "OBS_MASS_DELTA",
+          "obs_msg_id": "9d5882d067b84fcc81d3069f3baf2df5",
+          "payload_type": "OBS_MASS_DELTA",
+          "quality_scalar": 1.0,
+          "ts_global_ms": 1786223949847,
+          "weight_applied": 0.15
+        }
+      ],
+      "decision_class": "NORMAL",
+      "eng_bench_label": "ENGINEERING_FUSION_NOT_CLINICAL_COUNT",
+      "evidence_id": "fusc9493e8e374147f6",
+      "fusion_policy_id": "fusion_policy_v0",
+      "human_labelable_summary": "Disposal passage evidence (non-authoritative). modalities=['IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'] band=HIGH kappa=1.000",
+      "qualitative_flags": [],
+      "reason_codes": [],
+      "schema_id": "ORSP.IF.FUS.EVIDENCE.v1",
+      "scope_id": "SCP-SWC-THROAT",
+      "severity_hint": "ADVISORY",
+      "sync_class": "NOMINAL",
+      "tag_ids_observed": [
+        "tag-sponge-aa11"
+      ],
+      "ts_case_ms": 0,
+      "ts_global_ms": 1786223949727,
+      "why": {
+        "band": "HIGH",
+        "caps_applied": [],
+        "channel_status": {
+          "CAM": "absent",
+          "IMPULSE": "present",
+          "IR": "present_ok",
+          "MASS_UP": "present",
+          "MIC": "present",
+          "RFID": "present"
+        },
+        "conflict_codes": [],
+        "conflict_state": "NONE",
+        "contributors_missing": [
+          "CAM"
+        ],
+        "contributors_present": [
+          "IMPULSE",
+          "IR",
+          "MASS",
+          "MIC",
+          "RFID"
+        ],
+        "decision_class": "NORMAL",
+        "independent_pair": true,
+        "kappa": 1.0,
+        "n_contributors": 5,
+        "narrative_steps": [
+          "Policy fusion_policy_v0 scored disposal-window evidence.",
+          "Present modalities: ['IMPULSE', 'IR', 'MASS', 'MIC', 'RFID'].",
+          "Missing modalities: ['CAM'].",
+          "Contributors=5; independent_pair=True.",
+          "Sync=NOMINAL (cap=1.0).",
+          "Conflict=NONE codes=['none'].",
+          "Caps applied: ['none'].",
+          "Result band=HIGH kappa=1.000 decision=NORMAL.",
+          "Non-authoritative engineering interpretation \u2014 not a legal count."
+        ],
+        "policy_id": "fusion_policy_v0",
+        "qualitative_flags": [],
+        "source": "DETERMINISTIC_ENGINE_NOT_LLM",
+        "sync_cap": 1.0,
+        "sync_class": "NOMINAL",
+        "why_not_high": []
+      },
+      "window_ms": 300
+    }
+  },
+  "expected": "multi-modal FUS_DISPOSAL_PASSAGE with >=2 contributors",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-015",
+    "NFR-020"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-FUS-001",
+  "ts_ms": 1786223949735
+}

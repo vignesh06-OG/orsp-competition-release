@@ -1,0 +1,15 @@
+{
+  "actual": "False",
+  "error": "",
+  "evidence": {},
+  "expected": "advisory does not set physical lockout",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-068"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-SAFE-002",
+  "ts_ms": 1786223952386
+}

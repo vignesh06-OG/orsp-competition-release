@@ -1,0 +1,16 @@
+{
+  "actual": "n_fus=1 tags=[['tag-0000']]",
+  "error": "",
+  "evidence": {},
+  "expected": "tag list allowed without count fields",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-035",
+    "SNS-020"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-NOCOUNT-002",
+  "ts_ms": 1786223949810
+}

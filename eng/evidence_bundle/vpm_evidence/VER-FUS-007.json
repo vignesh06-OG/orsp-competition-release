@@ -1,0 +1,18 @@
+{
+  "actual": "n=1",
+  "error": "",
+  "evidence": {
+    "decision": "NORMAL"
+  },
+  "expected": "fusion without RFID contributors when RFID unavailable",
+  "fusion_policy_id": "fusion_policy_v0",
+  "requirements": [
+    "FNC-022",
+    "SNS-034"
+  ],
+  "risk_ids": [],
+  "software_version": "orsp-eng-0.2.0",
+  "status": "PASS",
+  "test_id": "VER-FUS-007",
+  "ts_ms": 1786223949760
+}
