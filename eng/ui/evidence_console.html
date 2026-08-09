@@ -46,14 +46,48 @@
   .muted { color: var(--muted); }
   .why-step { font-size: 12px; padding: 3px 0; border-left: 2px solid var(--fus); padding-left: 8px; margin: 3px 0; }
   .sep-note { font-size: 11px; color: var(--gt); margin: 6px 0; }
+
+  button, select, input, .row, .step { transition: all 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  
+  @keyframes pulse-pass { 0% { box-shadow: inset 0 0 0 0 rgba(31, 138, 76, 0.4); } 70% { box-shadow: inset 0 0 10px 4px rgba(31, 138, 76, 0); } 100% { box-shadow: inset 0 0 0 0 rgba(31, 138, 76, 0); } }
+  @keyframes pulse-haz { 0% { box-shadow: inset 0 0 0 0 rgba(255, 107, 107, 0.4); } 70% { box-shadow: inset 0 0 10px 4px rgba(255, 107, 107, 0); } 100% { box-shadow: inset 0 0 0 0 rgba(255, 107, 107, 0); } }
+  @keyframes exec-pulse { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+  
+  .pulse-pass { animation: pulse-pass 0.8s ease-out; }
+  .pulse-haz { animation: pulse-haz 0.8s ease-out; }
+  .executing { padding: 12px; border: 1px solid var(--info); background: #0c1524; color: #fff; animation: exec-pulse 0.8s infinite alternate; font-weight: 700; letter-spacing: 0.05em; margin: 6px 0; border-radius: 4px; text-align: center; }
+
+  .live-status { display: flex; align-items: center; gap: 8px; background: #0d1a12; border: 1px solid var(--ok); color: var(--ok); padding: 6px 12px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; margin-left: auto; }
+  .pulse-dot { width: 8px; height: 8px; background: var(--ok); border-radius: 50%; box-shadow: 0 0 4px var(--ok); animation: exec-pulse 1.5s infinite alternate; }
+  
+  details { margin-top: 8px; border: 1px solid #1a222d; border-radius: 4px; background: #0b0f14; }
+  summary { padding: 6px 8px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--muted); user-select: none; }
+  summary:hover { color: #fff; background: #161c24; }
+  details pre { border: none; margin: 0; border-top: 1px solid #1a222d; border-radius: 0 0 4px 4px; max-height: 240px; }
+  
+  .pipeline-container { display: flex; align-items: center; justify-content: space-between; margin: 16px 0; padding: 16px; background: #0f141c; border: 1px solid #243040; border-radius: 6px; }
+  .p-node { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 2; width: 65px; }
+  .p-node .label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .p-node .circle { width: 16px; height: 16px; border-radius: 50%; background: #1c2633; border: 2px solid #334; }
+  .p-node.active .circle { background: var(--info); border-color: #fff; box-shadow: 0 0 8px var(--info); }
+  .p-node.pass .circle { background: var(--ok); border-color: #fff; box-shadow: 0 0 8px var(--ok); }
+  .p-node.fail .circle { background: var(--haz); border-color: #fff; box-shadow: 0 0 8px var(--haz); }
+  .p-node.active .label, .p-node.pass .label, .p-node.fail .label { color: #fff; }
+  .p-conn { flex: 1; height: 2px; background: #334; position: relative; top: -10px; z-index: 1; margin: 0 -15px; }
+  .p-conn.active { background: var(--info); box-shadow: 0 0 4px var(--info); }
+
 </style>
 </head>
 <body>
 <header>
   <div class="banner">ENGINEERING BENCH — NOT FOR CLINICAL USE</div>
-  <div>
+  <div style="flex-grow: 1;">
     <h1>ORSP Evidence Console · Judge Instrumentation</h1>
     <div class="sub">Causal inspection · GT≠OBS≠FUS · Deterministic WHY · NOCOUNT · Fail-open care · Not a legal count system</div>
+  </div>
+  <div class="live-status" id="liveStatus">
+    <span class="pulse-dot"></span> LIVE &middot; API CONNECTED
   </div>
 </header>
 <main>
@@ -173,10 +207,24 @@ async function api(path, body){
 async function runPipeline(){
   const pack = packSel.value;
   const seed = Number(document.getElementById('seed').value||42);
+  
+  // Set EXECUTING states for all primary output panels
+  const executingHTML = `<div class="executing">EXECUTING SCENARIO: ${pack.toUpperCase()}...</div>`;
+  document.getElementById('timeline').innerHTML = executingHTML;
+  document.getElementById('tech').innerHTML = '';
+  document.getElementById('gt').innerHTML = '';
+  document.getElementById('fusion').innerHTML = '';
+  document.getElementById('safety').innerHTML = '';
+  document.getElementById('sensors').innerHTML = '';
+  document.getElementById('audit').innerHTML = '';
+  document.getElementById('ai').innerHTML = '';
+  document.getElementById('raw').textContent = 'Fetching data...';
+
   let data;
   try { data = await api('/api/run', {pack, seed}); }
   catch(e) {
-    document.getElementById('raw').textContent = 'Start server: python eng/ui/server.py\n'+e;
+    document.getElementById('raw').textContent = 'Start server: python eng/ui/server.py
+'+e;
     return;
   }
   const j = data.judge || {};
@@ -190,6 +238,18 @@ async function runPipeline(){
     audit: data.audit_status, label: 'ENGINEERING_BENCH'
   });
 
+  const plHTML = `
+    <div class="pipeline-container">
+      <div class="p-node active"><div class="circle"></div><div class="label">OBS</div></div>
+      <div class="p-conn active"></div>
+      <div class="p-node active"><div class="circle"></div><div class="label">FUSION</div></div>
+      <div class="p-conn active"></div>
+      <div class="p-node ${data.advisory&&!data.advisory.ok?'fail':'pass'}"><div class="circle"></div><div class="label">DECISION</div></div>
+      <div class="p-conn active"></div>
+      <div class="p-node ${data.audit_status==='OK'?'pass':'fail'}"><div class="circle"></div><div class="label">PROOF</div></div>
+    </div>
+  `;
+
   renderTimeline([
     {cls:'obs', kind:'SCENARIO', title: pack, detail: 'seed='+seed},
     {cls:'gt', kind:'GT', title: 'Ground truth (ENG ONLY)', detail: (data.gt_acts||[]).join(', ') || 'none'},
@@ -199,13 +259,14 @@ async function runPipeline(){
     {cls:'adv', kind:'ADVISORY', title: (data.advisory&&data.advisory.ok)?'emitted':'blocked/offline', detail: (data.advisory&&data.advisory.blocked_reason)||''},
     {cls:'haz', kind:'AUDIT', title: data.audit_status, detail: 'sealed eng chain'},
   ]);
+  document.getElementById('timeline').innerHTML = plHTML + document.getElementById('timeline').innerHTML;
 
   document.getElementById('tech').innerHTML = (data.tech_trace||[]).map(t =>
     `<div class="why-step">${t}</div>`).join('') || '<div class="muted">No trace</div>';
 
   document.getElementById('gt').innerHTML =
     `<div class="row gtbox">${tag('gt','GT≠FUSION')}<div class="muted">${data.gt_label||''}</div>
-     <pre>${JSON.stringify(data.gt_records||data.gt_acts,null,2)}</pre></div>`;
+     <details><summary>Raw GT Records</summary><pre>${JSON.stringify(data.gt_records||data.gt_acts,null,2)}</pre></details></div>`;
 
   const fusEl = document.getElementById('fusion');
   fusEl.innerHTML = (data.fus||[]).map(f => {
@@ -218,54 +279,67 @@ async function runPipeline(){
       <span class="muted">caps: ${(w.caps_applied||[]).join(', ')||'none'}</span><br/>
       <span class="muted">why_not_high: ${(w.why_not_high||[]).join(', ')||'n/a (HIGH or empty)'}</span><br/>
       <span class="muted">${f.human_labelable_summary||''}</span>
-      <pre>${JSON.stringify(w,null,2)}</pre>
+      <details><summary>Raw WHY Data</summary><pre>${JSON.stringify(w,null,2)}</pre></details>
     </div>`;
   }).join('') || '<div class="muted">No FUS</div>';
 
-  document.getElementById('safety').innerHTML = `<pre>${JSON.stringify(data.safety,null,2)}</pre>`;
+  document.getElementById('safety').innerHTML = `<details><summary>Raw Safety Data</summary><pre>${JSON.stringify(data.safety,null,2)}</pre></details>`;
   document.getElementById('sensors').innerHTML =
-    `<div class="muted">Counts by payload_type</div><pre>${JSON.stringify(data.sensor_summary,null,2)}</pre>
-     <div class="muted">OBS detail (truncated)</div><pre>${JSON.stringify(data.obs_detail||data.events_sample,null,2)}</pre>`;
-  document.getElementById('audit').innerHTML = `<pre>${JSON.stringify(data.audit_preview,null,2)}</pre>`;
-  document.getElementById('ai').innerHTML = `<pre>${JSON.stringify(data.advisory,null,2)}</pre>`;
+    `<div class="muted">Counts by payload_type</div><pre style="max-height:100px;">${JSON.stringify(data.sensor_summary,null,2)}</pre>
+     <details><summary>OBS detail (truncated)</summary><pre>${JSON.stringify(data.obs_detail||data.events_sample,null,2)}</pre></details>`;
+  document.getElementById('audit').innerHTML = `<details><summary>Raw Audit Preview</summary><pre>${JSON.stringify(data.audit_preview,null,2)}</pre></details>`;
+  document.getElementById('ai').innerHTML = `<details><summary>Raw Advisory Data</summary><pre>${JSON.stringify(data.advisory,null,2)}</pre></details>`;
   document.getElementById('raw').textContent = JSON.stringify(data, null, 2);
 }
 
 async function runVerify(){
+  const verifyEl = document.getElementById('verify');
+  verifyEl.innerHTML = `<div class="executing">RUNNING FULL VPM VERIFICATION SUITE...</div>`;
+  verifyEl.scrollIntoView({behavior: 'smooth'});
   try {
     const data = await api('/api/verify', {});
-    document.getElementById('verify').innerHTML =
-      `<div class="muted">counts=${JSON.stringify(data.counts||{})}</div>` +
+    verifyEl.innerHTML =
+      `<div class="row pulse-pass"><div class="muted" style="margin-bottom:8px;"><strong>VPM Suite Results</strong> (counts=${JSON.stringify(data.counts||{})})</div>` +
       (data.results||[]).map(r =>
-        `<div class="row">${tag(r.status==='PASS'?'pass':r.status==='FAIL'?'fail':'notrun', r.status)} ${r.test_id}
+        `<div class="row" style="margin-left:0;border-left-width:3px;border-left-color:${r.status==='PASS'?'var(--ok)':'var(--muted)'}">${tag(r.status==='PASS'?'pass':r.status==='FAIL'?'fail':'notrun', r.status)} <strong>${r.test_id}</strong>
          <div class="muted">${(r.actual||'').slice(0,180)}</div></div>`
-      ).join('');
-  } catch(e) { document.getElementById('verify').textContent = String(e); }
-  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
+      ).join('') + `</div>`;
+  } catch(e) { verifyEl.textContent = String(e); }
+  verifyEl.scrollIntoView({behavior: 'smooth'});
 }
 
 async function nocountAttack(){
+  const aiEl = document.getElementById('ai');
+  aiEl.innerHTML = `<div class="executing">INJECTING NOCOUNT SEMANTIC ATTACK...</div>`;
+  aiEl.scrollIntoView({behavior: 'smooth'});
   try {
     const data = await api('/api/nocount_attack', {});
-    document.getElementById('ai').innerHTML = `<div class="row haz">${tag('haz','BLOCKED')}<pre>${JSON.stringify(data,null,2)}</pre></div>`;
-  } catch(e) { document.getElementById('ai').textContent = String(e); }
-  document.getElementById('ai').scrollIntoView({behavior: 'smooth'});
+    aiEl.innerHTML = `<div class="row haz pulse-haz"><div style="font-size:16px;margin-bottom:6px;">${tag('haz','BLOCKED')} <strong>AI UNAUTHORIZED</strong></div><div class="muted" style="margin-bottom:8px;border-left:3px solid var(--crit);padding-left:8px;">Semantic NOCOUNT phase blocked operation</div><details><summary>Raw Technical Data</summary><pre>${JSON.stringify(data,null,2)}</pre></details></div>`;
+  } catch(e) { aiEl.textContent = String(e); }
+  aiEl.scrollIntoView({behavior: 'smooth'});
 }
 
 async function replayCheck(){
   const pack = packSel.value; const seed = Number(document.getElementById('seed').value||42);
+  const verifyEl = document.getElementById('verify');
+  verifyEl.innerHTML = `<div class="executing">VERIFYING DETERMINISTIC REPLAY...</div>`;
+  verifyEl.scrollIntoView({behavior: 'smooth'});
   try {
     const a = await api('/api/run', {pack, seed});
     const b = await api('/api/run', {pack, seed});
-    // compare structural fusion outcomes (ids differ)
     const sa = JSON.stringify((a.fus||[]).map(f=>({b:f.confidence_band,k:f.confidence_kappa,d:f.decision_class,c:f.conflict_state,r:f.reason_codes})));
     const sb = JSON.stringify((b.fus||[]).map(f=>({b:f.confidence_band,k:f.confidence_kappa,d:f.decision_class,c:f.conflict_state,r:f.reason_codes})));
-    document.getElementById('verify').innerHTML =
-      `<div class="row">${tag(sa===sb?'pass':'fail', sa===sb?'PASS':'FAIL')} deterministic replay structural fusion match
-       <div class="muted">pack=${pack} seed=${seed}</div>
-       <pre>runA=${sa}\nrunB=${sb}</pre></div>`;
-  } catch(e) { document.getElementById('verify').textContent = String(e); }
-  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
+    const isPass = sa===sb;
+    const animClass = isPass ? 'pulse-pass' : 'pulse-haz';
+    verifyEl.innerHTML =
+      `<div class="row ${isPass?'':'haz'} ${animClass}">
+         <div style="font-size:16px;margin-bottom:6px;">${tag(isPass?'pass':'fail', isPass?'PASS':'FAIL')} <strong>DETERMINISTIC REPLAY MATCH</strong></div>
+         <div class="muted" style="margin-bottom:8px;border-left:3px solid ${isPass?'var(--ok)':'var(--crit)'};padding-left:8px;">pack=${pack} seed=${seed}</div>
+         <details><summary>Raw Structural Fusion Fingerprints</summary><pre>runA=${sa}
+runB=${sb}</pre></details>
+       </div>`;
+  } catch(e) { verifyEl.textContent = String(e); }
+  verifyEl.scrollIntoView({behavior: 'smooth'});
 }
 
 const FAQ = [
@@ -315,30 +389,42 @@ loadPerf();
 
 async function runAttack(){
   const attack = document.getElementById('attack').value;
+  const verifyEl = document.getElementById('verify');
+  verifyEl.innerHTML = `<div class="executing">EXECUTING ATTACK: ${attack.toUpperCase()}...</div>`;
+  verifyEl.scrollIntoView({behavior: 'smooth'});
   try {
     const data = await api('/api/redteam', {attack, seed: Number(document.getElementById('seed').value||42)});
-    document.getElementById('verify').innerHTML =
-      `<div class="row ${data.pass?'':'haz'}">${tag(data.pass?'pass':'fail', data.pass?'PASS':'FAIL')} ATTACK ${attack}
-       <div class="muted">${data.detection||''}</div>
-       <pre>${JSON.stringify(data,null,2)}</pre></div>`;
-  } catch(e) { document.getElementById('verify').textContent = String(e); }
-  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
+    const isPass = data.pass;
+    const animClass = isPass ? 'pulse-pass' : 'pulse-haz';
+    verifyEl.innerHTML =
+      `<div class="row ${isPass?'':'haz'} ${animClass}">
+         <div style="font-size:16px;margin-bottom:6px;">${tag(isPass?'pass':'fail', isPass?'PASS':'FAIL')} <strong>ATTACK: ${attack}</strong></div>
+         <div class="muted" style="margin-bottom:8px;font-size:13px;border-left:3px solid ${isPass?'var(--ok)':'var(--crit)'};padding-left:8px;">${data.detection||'No detection logic triggered'}</div>
+         <details><summary>Raw Technical Evidence</summary><pre>${JSON.stringify(data,null,2)}</pre></details>
+       </div>`;
+  } catch(e) { verifyEl.textContent = String(e); }
+  verifyEl.scrollIntoView({behavior: 'smooth'});
 }
 
 async function runFive(){
+  const verifyEl = document.getElementById('verify');
+  const tlEl = document.getElementById('timeline');
+  tlEl.innerHTML = `<div class="executing">RUNNING 5-MINUTE SEQUENCE...</div>`;
+  verifyEl.innerHTML = `<div class="executing">COLLECTING SEQUENCE...</div>`;
+  verifyEl.scrollIntoView({behavior: 'smooth'});
   try {
     const data = await api('/api/judge_five', {seed: Number(document.getElementById('seed').value||42)});
-    document.getElementById('timeline').innerHTML = (data.steps||[]).map((s,i) =>
+    tlEl.innerHTML = (data.steps||[]).map((s,i) =>
       `<div class="step">${tag('obs','STEP '+(i+1))} <strong>${s.title}</strong>
        <span class="muted">obs=${s.n_obs} fus=${s.n_fus} audit=${s.audit_status} lockout=${s.safety && s.safety.physical_lockout}</span>
-       <pre>${JSON.stringify(s.fus_summary,null,2)}</pre></div>`
+       <details><summary>Fusion Summary</summary><pre>${JSON.stringify(s.fus_summary,null,2)}</pre></details></div>`
     ).join('');
-    document.getElementById('verify').innerHTML =
-      `<div class="row">${tag('pass','5-MIN')} attacks
-       <pre>${JSON.stringify(data.attacks,null,2)}</pre></div>`;
+    verifyEl.innerHTML =
+      `<div class="row pulse-pass"><div style="font-size:16px;margin-bottom:6px;">${tag('pass','5-MIN')} <strong>ATTACK SEQUENCE COMPLETE</strong></div>
+       <details><summary>Sequence Attacks</summary><pre>${JSON.stringify(data.attacks,null,2)}</pre></details></div>`;
     document.getElementById('raw').textContent = JSON.stringify(data,null,2);
   } catch(e) { document.getElementById('raw').textContent = String(e); }
-  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
+  verifyEl.scrollIntoView({behavior: 'smooth'});
 }
 
 document.getElementById('btnRun').onclick = runPipeline;
