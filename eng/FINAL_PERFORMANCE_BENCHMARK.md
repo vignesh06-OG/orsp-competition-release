@@ -8,10 +8,10 @@ Not a clinical performance claim. Not a regulatory claim. Not an OR-deployed dev
 
 ## Provenance
 
-- **Date (UTC):** 2026-08-08T21:19:19Z
+- **Date (UTC):** 2026-08-09T09:17:47Z
 - **Software version:** `orsp-eng-0.3.0`
 - **Fusion policy:** `fusion_policy_v0`
-- **Git commit:** `unavailable`
+- **Git commit:** `fbb9f93fdce8c9c93464a6ac72e84f6427dd3efc`
 - **Command:** `python tools/bench_performance.py`
 - **Python:** `3.11.9`
 - **OS:** `Windows 10 (AMD64)`
@@ -27,7 +27,7 @@ Not a clinical performance claim. Not a regulatory claim. Not an OR-deployed dev
 - Stimuli: `orsp_simulator.lab.lab_emit real world physics → ICD OBS`
 - Fusion: `orsp_fusion.engine.FusionEngine.fuse_obs_stream`
 - Seed: **1**
-- Cold single fusion sample (not in warm stats): **3.9305 ms**
+- Cold single fusion sample (not in warm stats): **4.0031 ms**
 
 ### Excluded from stage timings
 
@@ -40,20 +40,20 @@ Not a clinical performance claim. Not a regulatory claim. Not an OR-deployed dev
 
 | Workload | Scenario | N | warmup | min | p50 | p95 | p99 | max | mean | stdev |
 |----------|----------|--:|-------:|----:|----:|----:|----:|----:|-----:|------:|
-| lab_emit_nominal | nominal | 40 | 5 | 5.1389 | 5.3178 | 5.4599 | 5.5078 | 5.5103 | 5.3112 | 0.0975 |
-| fusion_nominal_stream | nominal | 80 | 5 | 3.6442 | 3.7337 | 3.9391 | 4.162 | 4.2 | 3.7659 | 0.1074 |
-| fusion_rfid_ghost_stream | rfid_ghost | 40 | 5 | 3.9027 | 4.0449 | 4.233 | 4.4814 | 4.6131 | 4.0775 | 0.1273 |
-| fusion_rapid_burst_stream | rapid_burst | 25 | 5 | 68.6679 | 70.4327 | 73.354 | 75.4743 | 76.0633 | 70.6734 | 1.5368 |
-| safety_eval_after_fusion | — | 40 | 5 | 3.6499 | 3.7681 | 3.9641 | 4.0137 | 4.0242 | 3.7883 | 0.0863 |
-| advisory_after_fusion | — | 40 | 5 | 3.71 | 3.8227 | 3.9859 | 4.1096 | 4.1855 | 3.8513 | 0.0938 |
-| audit_append_seal_full_nominal | — | 20 | 5 | 3.9408 | 4.0988 | 4.2901 | 4.3097 | 4.3146 | 4.1141 | 0.1172 |
-| e2e_lab_fusion_safety_advisory_audit | nominal | 40 | 5 | 9.3076 | 9.5804 | 9.7975 | 10.0887 | 10.2292 | 9.5819 | 0.1644 |
-| replay_scn03 | SCN-03 | 20 | 5 | 9.1692 | 9.449 | 10.2135 | 12.0098 | 12.4589 | 9.6547 | 0.6783 |
+| lab_emit_nominal | nominal | 40 | 5 | 5.3063 | 5.4933 | 5.8088 | 5.939 | 5.9972 | 5.5047 | 0.1637 |
+| fusion_nominal_stream | nominal | 80 | 5 | 3.7993 | 3.9231 | 4.7457 | 5.6862 | 6.309 | 4.0264 | 0.3823 |
+| fusion_rfid_ghost_stream | rfid_ghost | 40 | 5 | 4.0234 | 4.148 | 4.3304 | 4.857 | 5.1477 | 4.171 | 0.1798 |
+| fusion_rapid_burst_stream | rapid_burst | 25 | 5 | 69.8963 | 71.6866 | 74.8741 | 76.6668 | 77.1302 | 71.949 | 1.5506 |
+| safety_eval_after_fusion | — | 40 | 5 | 3.7427 | 3.8765 | 4.2347 | 4.3272 | 4.3651 | 3.9319 | 0.1492 |
+| advisory_after_fusion | — | 40 | 5 | 3.7994 | 3.9474 | 4.2258 | 4.3945 | 4.3966 | 3.9962 | 0.1487 |
+| audit_append_seal_full_nominal | — | 20 | 5 | 4.1827 | 4.3592 | 4.8399 | 5.0266 | 5.0733 | 4.423 | 0.2373 |
+| e2e_lab_fusion_safety_advisory_audit | nominal | 40 | 5 | 9.667 | 10.0334 | 10.568 | 12.2732 | 13.0718 | 10.1619 | 0.5424 |
+| replay_scn03 | SCN-03 | 20 | 5 | 9.567 | 9.7704 | 10.1152 | 10.1814 | 10.1979 | 9.7939 | 0.1672 |
 
 ## Headline measurements
 
-- **Fusion nominal p50 / p95 / p99:** 3.7337 / **3.9391** / 4.162 ms (N=80)
-- **Software E2E p50 / p95 / p99:** 9.5804 / **9.7975** / 10.0887 ms (N=40)
+- **Fusion nominal p50 / p95 / p99:** 3.9231 / **4.7457** / 5.6862 ms (N=80)
+- **Software E2E p50 / p95 / p99:** 10.0334 / **10.568** / 12.2732 ms (N=40)
 
 ## Requirements trace (honest scope)
 
@@ -62,7 +62,7 @@ Not a clinical performance claim. Not a regulatory claim. Not an OR-deployed dev
 E2E dual-IR disposal trigger → fused Evidence Object ≤ 500 ms + association window (300 ms) at p95 under nominal load
 
 - **Full ME hardware path:** `NOT_RUN_HW_REQUIRED`
-- **Software fusion p95 (this host):** `3.9391 ms`
+- **Software fusion p95 (this host):** `4.7457 ms`
 - **Within policy 500 ms software budget:** `True`
 - **Within 10 ms compute design target:** `True`
 - **Formal product pass/fail on bench alone:** `NOT_APPLICABLE_ON_SOFTWARE_BENCH_ALONE`
