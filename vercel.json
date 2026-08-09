@@ -1,0 +1,10 @@
+{
+  "builds": [
+    { "src": "eng/ui/server.py", "use": "@vercel/python" },
+    { "src": "eng/ui/evidence_console.html", "use": "@vercel/static" }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/eng/ui/server.py" },
+    { "source": "/", "destination": "/eng/ui/evidence_console.html" }
+  ]
+}
