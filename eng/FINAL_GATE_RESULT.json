@@ -4,12 +4,12 @@
   "fusion_policy_id": "fusion_policy_v0",
   "gates": [
     {
-      "detail": "57 passed in 0.55s",
+      "detail": "57 passed in 0.53s",
       "evidence": {
         "passed_count": 57,
         "returncode": 0
       },
-      "ms": 864.417,
+      "ms": 846.413,
       "name": "pytest",
       "status": "PASS"
     },
@@ -244,7 +244,7 @@
           }
         ]
       },
-      "ms": 3464.514,
+      "ms": 3463.171,
       "name": "VPM",
       "status": "PASS"
     },
@@ -253,7 +253,7 @@
       "evidence": {
         "fp": "a23ccdd813d1a7d7"
       },
-      "ms": 20.938,
+      "ms": 21.83,
       "name": "GT_isolation",
       "status": "PASS"
     },
@@ -270,7 +270,7 @@
           "forbidden field name at $.inventoryComplete"
         ]
       },
-      "ms": 0.265,
+      "ms": 0.252,
       "name": "NOCOUNT",
       "status": "PASS"
     },
@@ -298,14 +298,14 @@
           "source"
         ]
       },
-      "ms": 21.233,
+      "ms": 21.33,
       "name": "FUSION",
       "status": "PASS"
     },
     {
       "detail": "post_seal_reject=True export_ok=True tamper=True",
       "evidence": {},
-      "ms": 0.22,
+      "ms": 0.313,
       "name": "AUDIT",
       "status": "PASS"
     },
@@ -314,14 +314,14 @@
       "evidence": {
         "crypto_class": "ENG_HMAC_NOT_PRODUCTION_HSM"
       },
-      "ms": 0.071,
+      "ms": 0.073,
       "name": "SECURITY",
       "status": "PASS"
     },
     {
       "detail": "mal=True anon=True off=True good=True",
       "evidence": {},
-      "ms": 8.402,
+      "ms": 8.857,
       "name": "AI_POLICY",
       "status": "PASS"
     },
@@ -330,7 +330,7 @@
       "evidence": {
         "match": "STRUCTURAL_REPLAY_MATCH"
       },
-      "ms": 48.065,
+      "ms": 47.394,
       "name": "REPLAY",
       "status": "PASS"
     },
@@ -339,7 +339,7 @@
       "evidence": {
         "fidelity": "PACK_MAPPED_PARTIAL"
       },
-      "ms": 38.387,
+      "ms": 37.166,
       "name": "SCN_CATALOG",
       "status": "PASS"
     },
@@ -352,39 +352,39 @@
           "notice"
         ]
       },
-      "ms": 45.094,
+      "ms": 48.972,
       "name": "UI_BACKEND",
       "status": "PASS"
     },
     {
-      "detail": "fus_p50=3.9231 fus_p95=4.7457 fus_p99=5.6862 e2e_p95=10.568 n_fus=80 hw=NOT_RUN_HW_REQUIRED",
+      "detail": "fus_p50=3.8623 fus_p95=4.2424 fus_p99=4.3122 e2e_p95=10.122 n_fus=80 hw=NOT_RUN_HW_REQUIRED",
       "evidence": {
         "artifact_json": "C:\\Users\\gandh\\Downloads\\workspace-019fe318-3217-7239-b930-7cee49b7c913\\or-safety-platform\\eng\\FINAL_PERFORMANCE_BENCHMARK.json",
         "artifact_md": "C:\\Users\\gandh\\Downloads\\workspace-019fe318-3217-7239-b930-7cee49b7c913\\or-safety-platform\\eng\\FINAL_PERFORMANCE_BENCHMARK.md",
         "classification": "MEASURED \u2014 ENGINEERING BENCH",
-        "e2e_p50_ms": 10.0334,
-        "e2e_p95_ms": 10.568,
-        "e2e_p99_ms": 12.2732,
+        "e2e_p50_ms": 9.748,
+        "e2e_p95_ms": 10.122,
+        "e2e_p99_ms": 10.2868,
         "formal_nfr001_hardware": "NOT_RUN_HW_REQUIRED",
-        "fusion_p50_ms": 3.9231,
-        "fusion_p95_ms": 4.7457,
-        "fusion_p99_ms": 5.6862,
+        "fusion_p50_ms": 3.8623,
+        "fusion_p95_ms": 4.2424,
+        "fusion_p99_ms": 4.3122,
         "label": "ENGINEERING_BENCHMARK_ENVIRONMENT_SPECIFIC",
         "n_e2e": 40,
         "n_fusion": 80,
         "not_production_guarantee": true,
         "software_fusion_within_500ms_budget": true
       },
-      "ms": 6944.112,
+      "ms": 6808.485,
       "name": "PERFORMANCE",
       "status": "PASS"
     }
   ],
-  "git_commit": "fbb9f93",
+  "git_commit": "c89c219",
   "label": "ENGINEERING_BENCH_FINAL_GATE_NOT_CLINICAL",
   "platform": "win32",
   "python": "3.11.9",
   "software_version": "orsp-eng-0.3.0",
-  "timestamp_iso": "2026-08-09T09:17:47Z",
-  "timestamp_unix": 1786267067
+  "timestamp_iso": "2026-08-09T09:22:10Z",
+  "timestamp_unix": 1786267330
 }
