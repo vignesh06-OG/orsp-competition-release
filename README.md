@@ -1,96 +1,188 @@
-# 🏥 OR Safety Platform (ORSP) — Engineering Proof Readiness
+# ORSP
+### Operating Room Safety Proof
 
-<div align="center">
+> An attackable engineering evidence bench for operating-room safety software — designed to remain honest when observations conflict, RFID lies, records are tampered with, or AI is pushed beyond its authority.
 
-![Status: Engineering Freeze](https://img.shields.io/badge/Status-Engineering%20Freeze-blue?style=for-the-badge)
-![Verified: PASS](https://img.shields.io/badge/Verification-55%2F55%20PASS-success?style=for-the-badge)
-![E2E Performance](https://img.shields.io/badge/E2E%20p95-9.79%20ms-yellow?style=for-the-badge)
+<p align="center">
+  <code>ENGINEERING BENCH</code> ·
+  <code>VERIFIED</code> ·
+  <code>57 TESTS PASSING</code> ·
+  <code>FINAL GATE PASS</code> ·
+  <code>NOT FOR CLINICAL USE</code>
+</p>
 
-*Controlled design inputs/outputs for FDA/ISO medical device engineering*
+---
 
-</div>
+## 🚀 Live Demonstration
 
-<br>
+**[Open the ORSP Live Evidence Console](https://orsp-competition-release.vercel.app/)**
 
-<details open>
-<summary><b>🚨 Core Operating Doctrine (Immutable)</b></summary>
-<br>
+> The live deployment exposes the evidence console and executable verification flows used for the competition demonstration.
 
-- 🚫 **Never a legal surgical count-of-record.**
-- 🤖 **AI is advisory only.** It does NOT have the authority to declare "safe to close".
-- 🔓 **Fail-open care.** Physical lockout is always `false` to prevent interference in emergencies.
-- 🔒 **Fail-closed integrity.** Audits are sealed and tamper-evident.
+*Alternate plain-text link:* https://orsp-competition-release.vercel.app/
 
-</details>
+---
 
-<details>
-<summary><b>📂 Document Index</b></summary>
-<br>
+## 🛑 Why ORSP?
 
-### Architecture Baseline (01–12)
+"The dangerous failure is not simply a wrong count. It is software creating false confidence that a count is authoritative."
 
-| # | ID | Path |
-|---|----|------|
-| 01 | ORSP-HW-ARCH-001 | [01_HARDWARE_ARCHITECTURE.md](docs/01_HARDWARE_ARCHITECTURE.md) |
-| 02 | ORSP-AI-ARCH-001 | [02_INTELLIGENCE_LAYER_ARCHITECTURE.md](docs/02_INTELLIGENCE_LAYER_ARCHITECTURE.md) |
-| 03 | ORSP-UX-WF-001 | [03_NURSE_WORKFLOW_UX_SPEC.md](docs/03_NURSE_WORKFLOW_UX_SPEC.md) |
-| 04 | ORSP-SF-001 | [04_SENSOR_FUSION_EVENT_PROCESSING.md](docs/04_SENSOR_FUSION_EVENT_PROCESSING.md) |
-| 05 | ORSP-SRS-001 | [05_SYSTEM_REQUIREMENTS_SPECIFICATION.md](docs/05_SYSTEM_REQUIREMENTS_SPECIFICATION.md) |
-| 06 | ORSP-ICD-001 | [06_INTERFACE_CONTROL_DOCUMENT.md](docs/06_INTERFACE_CONTROL_DOCUMENT.md) |
-| 07 | ORSP-SW-ARCH-001 | [07_SOFTWARE_ARCHITECTURE.md](docs/07_SOFTWARE_ARCHITECTURE.md) |
-| 08 | ORSP-DB-001 | [08_DATABASE_ARCHITECTURE.md](docs/08_DATABASE_ARCHITECTURE.md) |
-| 09 | ORSP-CYBER-001 | [09_CYBERSECURITY_ARCHITECTURE.md](docs/09_CYBERSECURITY_ARCHITECTURE.md) |
-| 10 | ORSP-VER-001 | [10_VERIFICATION_STRATEGY.md](docs/10_VERIFICATION_STRATEGY.md) |
-| 11 | ORSP-RISK-001 | [11_RISK_MANAGEMENT_FILE.md](docs/11_RISK_MANAGEMENT_FILE.md) |
-| 12 | ORSP-REG-001 | [12_REGULATORY_ROADMAP.md](docs/12_REGULATORY_ROADMAP.md) |
+ORSP intentionally separates the architectural components of a surgical safety system to enforce integrity:
 
-### Design-to-Proof (13–20)
+- **OBSERVATIONS** from **GROUND TRUTH**
+- **FUSION** from **AUTHORITY**
 
-| # | ID | Path |
-|---|----|------|
-| 13 | ORSP-RTM-001 | [13_REQUIREMENTS_TRACEABILITY_MATRIX.md](docs/13_REQUIREMENTS_TRACEABILITY_MATRIX.md) |
-| 14 | ORSP-FMEA-001 | [14_EXPANDED_FMEA_FTA.md](docs/14_EXPANDED_FMEA_FTA.md) |
-| 15 | ORSP-VPM-001 | [15_VERIFICATION_PROTOCOL_MASTER.md](docs/15_VERIFICATION_PROTOCOL_MASTER.md) |
-| 16 | ORSP-PHW-001 | [16_PROTOTYPE_HARDWARE_SPECIFICATION.md](docs/16_PROTOTYPE_HARDWARE_SPECIFICATION.md) |
-| 17 | ORSP-SIM-001 | [17_OR_DIGITAL_TWIN_SIMULATOR_SPEC.md](docs/17_OR_DIGITAL_TWIN_SIMULATOR_SPEC.md) |
-| 18 | ORSP-SDD-001 | [18_SOFTWARE_DETAILED_DESIGN.md](docs/18_SOFTWARE_DETAILED_DESIGN.md) |
-| 19 | ORSP-RT-001 | [19_ORSP_RED_TEAM_ATTACK_REPORT.md](docs/19_ORSP_RED_TEAM_ATTACK_REPORT.md) |
-| 20 | ORSP-IRD-001 | [20_IMPLEMENTATION_READINESS_REVIEW.md](docs/20_IMPLEMENTATION_READINESS_REVIEW.md) |
+By doing this, the system guarantees that if the physical sensors fail or disagree, the system degrades to explicit uncertainty rather than inventing a false "correct" state.
 
-</details>
+---
 
-<details>
-<summary><b>⚖️ Authority Hierarchy</b></summary>
-<br>
+## 🏗️ Core Architecture
 
-1. **Surgeon clinical authority**
-2. **Nurse count / protocol procedure (human)**
-3. **Institutional policy**
-4. **AI advisory (lowest)**
-
-</details>
-
-<details>
-<summary><b>✅ Gate Status & Verification</b></summary>
-<br>
-
-- ❌ **Clinical pilot / regulatory approval claims:** NO-GO
-- ✅ **Engineering bench demonstration:** **READY** (see `eng/FINAL_ENGINEERING_READINESS_REPORT.md`)
-- 🧪 **pytest:** 57 passed
-- 🛡️ **VPM runner:** 55 PASS
-- 📖 **Judge guide:** `eng/FINAL_DEMO_GUIDE.md`
-
-</details>
-
-<details>
-<summary><b>💻 Running the Engineering Bench</b></summary>
-<br>
-
-```bash
-cd eng && source .venv/bin/activate   # after pip install -e ".[dev]"
-pytest -q
-python -m orsp_verification.runner --all
-python ui/server.py                   # evidence console :8765
+```mermaid
+flowchart LR
+    A[Simulated Multi-Modal Sensors] --> B[OBS]
+    B --> C[Deterministic Fusion]
+    C --> D[Uncertainty + WHY]
+    D --> E[Safety / Authority Gates]
+    E --> F[Audit + Evidence]
+    F --> G[Adversarial Verification]
+    
+    GT[GROUND TRUTH] -.-x C
 ```
 
-</details>
+*(Note: Ground Truth is explicitly isolated and cannot influence the fusion decision pipeline.)*
+
+---
+
+## ⚡ Three Key Differentiators
+
+### 1. OBS-Only Anti-Cheat Fusion
+Fusion consumes physical observations rather than scenario labels or ground truth.
+
+### 2. Explicit Uncertainty
+Conflicts, multipath conditions, caps, and deterministic WHY reasoning remain visible instead of being hidden behind a single confidence number.
+
+### 3. Authority + Integrity Boundaries
+AI remains advisory, `NOCOUNT` blocks legal count/closure semantics, and audit tampering becomes immediately detectable.
+
+---
+
+## 🔴 Red-Team Verification
+
+The system includes adversarial verification flows to prove its claims under attack:
+
+| Attack | What it demonstrates |
+|--------|----------------------|
+| **GT Poison** | GT cannot silently force fusion |
+| **RFID Ghost** | Multipath/conflict handling |
+| **Bypass** | GT does not become fusion input |
+| **Audit Tamper** | Hash-chain integrity failure |
+| **AI Forbidden** | Forbidden authority claims blocked |
+| **NOCOUNT** | Legal-count / closure semantics rejected |
+| **Deterministic Replay** | Reproducible structural result |
+
+---
+
+## 📊 Verified Results
+
+Performance figures are engineering-bench characterization and should be read from the current `FINAL_PERFORMANCE_BENCHMARK.json` after an evidence rebuild.
+
+Current verifiable metrics from the latest pipeline gate:
+
+- **pytest:** 57 PASS
+- **VPM (Verification Protocol):** PASS
+- **Final Gate:** PASS
+- **p95_match (Replay):** STRUCTURAL_REPLAY_MATCH
+- **Fusion Benchmark (p95):** 4.18 ms
+- **E2E Benchmark (p95):** 10.15 ms
+- **Performance Classification:** MEASURED — ENGINEERING BENCH
+
+---
+
+## ⚠️ Explicit Limits
+
+- Sensors are simulated.
+- Physical IR→FUS hardware path is not validated.
+- NFR-001 is not claimed as passed/validated.
+- SCN-01…30 are pack-mapped, not 30 unique physical worlds.
+- HMAC is engineering-grade, not production HSM/TPM.
+- **Clinical validation is not claimed.**
+- **Legal surgical count authority is intentionally forbidden.**
+- **AI is advisory-only.**
+
+---
+
+## 🎬 Competition Demo Flow
+
+During the demonstration, follow this judge-facing sequence:
+
+1. **Judge → nominal:** Baseline observation of an ideal multi-modal consensus.
+2. **Judge → RFID ghost:** Shows explicit conflict and `WHY` resolution without silently averaging away anomalies.
+3. **Judge → bypass:** Confirms fail-closed behavior when required fields are missing.
+4. **Red Team → GT poison:** Proves that attempting to mutate ground truth yields a "GT stripped / ignored by fusion" defense.
+5. **Red Team → audit tamper:** Demonstrates hash-chain verification failure (`VERIFY_FAILED`).
+6. **Red Team → AI forbidden:** Blocks unauthorized attempts by AI to claim closure capability.
+7. **Red Team → NOCOUNT:** Ensures the system structurally rejects hospital-legal count assertions.
+8. **Deterministic Replay Check:** Verifies seed-reproducible structural outcomes.
+
+---
+
+## ⚡ Quick Start
+
+To run the verification suite and evidence console locally:
+
+```bash
+cd eng
+source .venv/bin/activate
+pytest -q
+python ui/server.py
+```
+
+---
+
+## 📦 Evidence
+
+This project produces a regenerable evidence bundle containing the verified artifacts establishing safety and compliance claims.
+
+Key files include:
+- `eng/verification_evidence/evidence_bundle/INDEX.json`
+- `eng/FINAL_GATE_RESULT.json`
+- `eng/FINAL_PERFORMANCE_BENCHMARK.json`
+- VPM evidence, Replay evidence, Audit tamper evidence, and NOCOUNT/AI evidence.
+
+---
+
+## 📁 Repository Structure
+
+```text
+├── docs/                     # Design doctrine and NFR documentation
+├── eng/                      # Engineering and execution logic
+│   ├── tools/                # Gates and evidence generators
+│   ├── ui/                   # Evidence console frontend and server
+│   ├── verification_evidence/# Sealed artifact outputs
+│   ├── FINAL_GATE_RESULT.json
+│   └── FINAL_PERFORMANCE_BENCHMARK.json
+├── tests/                    # 57 automated pytest validations
+├── requirements.txt          # Python dependencies
+├── vercel.json               # Vercel deployment configuration
+└── README.md
+```
+
+---
+
+## 🛠️ Technical Philosophy
+
+- **OBS-only fusion:** Eradicating Ground Truth from decision boundaries.
+- **AI non-authoritative:** AI is advisory and explicitly untrusted for clinical counts.
+- **Fail-open care:** System failure must not block the patient's critical surgical procedure.
+- **Fail-closed integrity:** The audit and evidence trail must never lie or compromise hashes.
+- **Sealed audit:** Immutability for legal/engineering review.
+- **Deterministic verification:** 100% reproducible structural replay.
+- **Explicit uncertainty:** Presenting the reality of the sensors, not a smoothed-over lie.
+- **No legal-count authority:** Only a human surgeon authorizes surgical closure.
+
+---
+
+<br/>
+
+> **Engineering demonstration only. NOT FOR CLINICAL USE. NOT A LEGAL SURGICAL COUNT SYSTEM.**
