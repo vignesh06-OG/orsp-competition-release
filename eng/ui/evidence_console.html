@@ -241,6 +241,7 @@ async function runVerify(){
          <div class="muted">${(r.actual||'').slice(0,180)}</div></div>`
       ).join('');
   } catch(e) { document.getElementById('verify').textContent = String(e); }
+  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
 }
 
 async function nocountAttack(){
@@ -248,6 +249,7 @@ async function nocountAttack(){
     const data = await api('/api/nocount_attack', {});
     document.getElementById('ai').innerHTML = `<div class="row haz">${tag('haz','BLOCKED')}<pre>${JSON.stringify(data,null,2)}</pre></div>`;
   } catch(e) { document.getElementById('ai').textContent = String(e); }
+  document.getElementById('ai').scrollIntoView({behavior: 'smooth'});
 }
 
 async function replayCheck(){
@@ -263,6 +265,7 @@ async function replayCheck(){
        <div class="muted">pack=${pack} seed=${seed}</div>
        <pre>runA=${sa}\nrunB=${sb}</pre></div>`;
   } catch(e) { document.getElementById('verify').textContent = String(e); }
+  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
 }
 
 const FAQ = [
@@ -319,6 +322,7 @@ async function runAttack(){
        <div class="muted">${data.detection||''}</div>
        <pre>${JSON.stringify(data,null,2)}</pre></div>`;
   } catch(e) { document.getElementById('verify').textContent = String(e); }
+  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
 }
 
 async function runFive(){
@@ -334,6 +338,7 @@ async function runFive(){
        <pre>${JSON.stringify(data.attacks,null,2)}</pre></div>`;
     document.getElementById('raw').textContent = JSON.stringify(data,null,2);
   } catch(e) { document.getElementById('raw').textContent = String(e); }
+  document.getElementById('verify').scrollIntoView({behavior: 'smooth'});
 }
 
 document.getElementById('btnRun').onclick = runPipeline;
